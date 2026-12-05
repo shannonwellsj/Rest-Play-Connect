@@ -5,6 +5,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
 <style>
 *{box-sizing:border-box}body{margin:0}
+.sub{display:grid;gap:12px;padding:6px 0 6px 16px;margin-top:10px}.sub h3{font:700 1.05rem var(--display)}
+.wsbox{display:grid;gap:14px}.wsbox[hidden]{display:none}
 
 /* Layout: photo hero, then colored "what we need" cards; each area keeps one color: workshops amber, meals coral, basecamp lake. */
 :root{
@@ -521,19 +523,21 @@ function viewJoin(){
       <div class="opts">${INTERESTS.map(g=>opt("interests",g,arr("interests").includes(g))).join("")}</div>
     </fieldset>
     <fieldset id="part"><legend>What I'd like to do</legend>
-      <p class="hint">Everything here is optional, and you can choose more than one. Spots that are full cannot be chosen.</p>
-      <div class="small" style="font-weight:600">Plan, shop and cook a meal (crew of ${NEED.cook})</div>
-      ${crew("cook",MEALS,"cook",NEED.cook,arr("cook"))}
-      <div class="small" style="font-weight:600">Clean-up crew after a meal (${NEED.clean} people)</div>
-      ${crew("clean",MEALS,"clean",NEED.clean,arr("clean"))}
-      <div class="small" style="font-weight:600">Timekeeper (rings the bell between blocks)</div>
-      ${crew("watch",WATCH,"watch",NEED.watch,arr("watch"))}
-      <label class="opt" style="justify-self:start;border-radius:10px"><input type="checkbox" name="lead_ws" ${v.lead_ws?"checked":""}>I'd like to lead a workshop</label>
-      <div id="wsbox" ${v.lead_ws?"":"hidden"} style="display:grid;gap:14px">
+      <div class="msg"><b>Everyone signs up for at least one slot:</b> a meal cook crew, leading a workshop, or a basecamp job. Pick one or more below. Spots that are full cannot be chosen.</div>
+      <div class="sub" style="border-left:6px solid var(--coral-f)">
+        <h3 style="color:var(--coral)">Meals: plan, shop and cook</h3>
+        <p class="hint">One crew of ${NEED.cook} plans, shops for and cooks each meal together.</p>
+        ${crew("cook",MEALS,"cook",NEED.cook,arr("cook"))}
+      </div>
+      <div class="sub" style="border-left:6px solid var(--amber-f)">
+        <h3 style="color:var(--amber)">Workshops: lead a session</h3>
+        <p class="hint">Share something you love: art, dance, tea, yoga, a nature walk, play, music or anything in between.</p>
+        <label class="opt" style="justify-self:start;border-radius:10px"><input type="checkbox" name="lead_ws" ${v.lead_ws?"checked":""}>Yes, I'd like to lead a workshop</label>
+        <div id="wsbox" class="wsbox" ${v.lead_ws?"":"hidden"}>
         <div class="two">
           <label class="f" for="w-title">Workshop title<input id="w-title" name="ws_title" type="text" value="${esc(v.ws_title||"")}"></label>
           <label class="f" for="w-kind">Kind<select id="w-kind" name="ws_kind">${["Rest","Play","Connect","Nature"].map(k=>`<option ${v.ws_kind===k?"selected":""}>${k}</option>`).join("")}</select></label>
-          <label class="f" for="w-slot">Time<select id="w-slot" name="ws_slot"><option value="flex" ${!v.ws_slot||v.ws_slot==="flex"?"selected":""}>Flexible: place me where there's room</option>${slotOpt}</select></label>
+          <label class="f" for="w-slot">Time<select id="w-slot" name="ws_slot"><option value="flex" ${!v.ws_slot||v.ws_slot==="flex"?"selected":""}>Flexible (organizers will place me)</option>${slotOpt}</select></label>
         </div>
         <div><div class="small" style="font-weight:600;margin-bottom:6px">Other times that would work for me</div>
           <div class="opts">${CHOICE.map(c=>opt("ws_works",c.id,arr("ws_works").includes(c.id),short(c))).join("")}</div></div>
@@ -544,6 +548,14 @@ function viewJoin(){
           <label class="f" for="w-cap">Max participants (optional)<input id="w-cap" name="ws_cap" type="number" min="1" value="${esc(v.ws_cap||"")}"></label>
         </div>
         <div class="row"><label class="opt"><input type="checkbox" name="ws_touch" ${v.ws_touch?"checked":""}>Involves touch or sensitive emotional topics</label><label class="opt"><input type="checkbox" name="ws_seek" ${v.ws_seek?"checked":""}>I'm looking for a co-lead</label></div>
+      </div>
+      </div>
+      <div class="sub" style="border-left:6px solid var(--lake-f)">
+        <h3 style="color:var(--lake)">Basecamp: keep camp running</h3>
+        <div class="small" style="font-weight:600">Clean-up crew after a meal (${NEED.clean} people)</div>
+        ${crew("clean",MEALS,"clean",NEED.clean,arr("clean"))}
+        <div class="small" style="font-weight:600">Timekeeper (rings the bell between blocks)</div>
+        ${crew("watch",WATCH,"watch",NEED.watch,arr("watch"))}
       </div>
     </fieldset>
     <fieldset><legend>Money</legend>
@@ -591,11 +603,12 @@ function validateJoin(d){
   if(!d.email.trim()||!/^\S+@\S+\.\S+$/.test(d.email.trim()))bad.push("Add a valid email so we can send your confirmation.");
   if(!d.norms)bad.push("Please confirm you have read the community norms.");
   if((d.ride_to!=="none"||d.ride_from!=="none")&&(!d.ride_area.trim()||!d.ride_contact.trim()))bad.push("For rides, add where you are and how to reach you.");
+  if(!(d.cook||[]).length&&!(d.clean||[]).length&&!(d.watch||[]).length&&!d.lead_ws)bad.push("Please choose at least one slot: a meal crew, leading a workshop, or a basecamp job.");
   if(d.lead_ws){if(!d.ws_title.trim())bad.push("Add a title for your workshop.");if(!d.ws_blurb.trim())bad.push("Say what people will do in your workshop.");if(!d.ws_origin.trim())bad.push("Add where your practice comes from, as our norms ask.")}
   return bad;
 }
 async function submitJoin(){
-  const f=$("#f-join"),d=readForm(f),msg=$("#join-msg"),bad=validateJoin(d);
+  const f=$("#f-join"),d=readForm(f),msg=$("#join-msg");if(!d.lead_ws&&(d.ws_title||"").trim())d.lead_ws=true;const bad=validateJoin(d);
   if(bad.length){msg.innerHTML=`<div class="msg err">${bad.map(esc).join("<br>")}</div>`;msg.scrollIntoView({block:"center"});return}
   if(!LIVEOK){msg.innerHTML=`<div class="msg err">This page is not connected to the spreadsheet yet. Use “Copy my answers to send by email instead”.</div>`;return}
   S.drafts.join=d;S.sending=true;render();

@@ -212,7 +212,7 @@ const AREAS=[
  {id:"basecamp",name:"Basecamp",need:"A few more helpers",img:"fire",
   what:"Keep camp running: clean-up crews after meals, and a timekeeper who rings the bell between sessions. Short shifts that leave you free for the rest of the weekend."}
 ];
-const INTERESTS=["Meditation","Yoga","Art","Dance","Nature","Games","Breath and energy work","Ceremony","Authentic relating","Journaling","Music","Cooking together"];
+const INTERESTS=["Meditation","Yoga","Acro-yoga","Art","Dance","Nature","Games","Breath and energy work","Ceremony","Authentic relating","Journaling","Music","Cooking together"];
 const DIETS=["Vegetarian","Vegan","Gluten-free","Dairy-free","Nut-free","Pescatarian","Halal","Kosher","No pork"];
 const GEAR=["Speakers","Firewood","Board games or cards","Dance party decorations","Art supplies","Other"];
 const NORMS=[
@@ -266,6 +266,7 @@ const timeline=()=>[
  [fmtLong(CFG.details)||"Mid-month","More details sent out","The number of people for cook crews, and workshop planning."],
  ["Before camp","Download your weekend sheet","Camp has no cell service, so save your schedule and plans ahead."]
 ];
+const NIGHT=["DJ","Party theme planner","Bonfire facilitator"];
 const GEARHINT=["For example: one portable speaker","For example: two bundles","For example: Codenames, Catan, a deck of cards","For example: string lights, streamers","For example: watercolors, pastels, large paper","Anything else you would like to share"];
 const S={live:null,drafts:{},done:null,sending:false,pending:false};
 const toast=t=>{const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,4200)};
@@ -474,9 +475,10 @@ function viewJoin(){
     <fieldset><legend>Your interests</legend>
       <p class="hint">Helps us see what the group wants.</p>
       <div class="opts">${INTERESTS.map(g=>opt("interests",g,arr("interests").includes(g))).join("")}</div>
+      <label class="f" for="j-io">Other interests (anything not listed)<input id="j-io" name="interests_other" type="text" value="${esc(v.interests_other||"")}" placeholder="For example: contact improv, stargazing, foraging"></label>
     </fieldset>
     <fieldset id="part"><legend>What I'd like to do</legend>
-      <div class="msg"><b>Everyone signs up for at least one slot:</b> a meal cook crew, leading a workshop, or a basecamp job. Pick one or more below. Spots that are full cannot be chosen.</div>
+      <div class="msg"><b>Everyone signs up for at least one slot:</b> a meal cook crew, leading a workshop, a basecamp job, or a party or bonfire role. Pick one or more below. Spots that are full cannot be chosen.</div>
       <div class="sub" style="border-left:6px solid var(--coral-f)">
         <h3 style="color:var(--coral)">Meals: plan, shop and cook</h3>
         <p class="hint">One crew of ${NEED.cook} plans, shops for and cooks each meal together.</p>
@@ -509,6 +511,11 @@ function viewJoin(){
         ${crew("clean",MEALS,"clean",NEED.clean,arr("clean"))}
         <div class="small" style="font-weight:600">Timekeeper (rings the bell between blocks)</div>
         ${crew("watch",WATCH,"watch",NEED.watch,arr("watch"))}
+      </div>
+      <div class="sub" style="border-left:6px solid var(--pink-f)">
+        <h3 style="color:var(--pink)">Saturday night: party and bonfire</h3>
+        <p class="hint">The bonfire and dance party run side by side from 7:30 to 11 PM. We'd love a DJ, someone to plan a party theme, and a bonfire facilitator. Several people can volunteer for the same role, so share the load or take turns.</p>
+        <div class="opts">${NIGHT.map(r=>{const n=LV()&&LV().roles?+LV().roles[r]||0:0;return opt("night_roles",r,arr("night_roles").includes(r),r+(n?` · ${n} volunteer${n===1?"":"s"} so far`:""))}).join("")}</div>
       </div>
     </fieldset>
     <fieldset><legend>Money and community funds</legend>
@@ -547,7 +554,7 @@ function viewJoin(){
 function doneView(){
   const d=S.done,t=(+CFG.base||0)+(+d.creative||0)+(+d.back||0);
   const claimed=[...(d.cook||[]).map(i=>MEALS.find(m=>m[0]===i)?.[1]+" cook crew"),...(d.clean||[]).map(i=>MEALS.find(m=>m[0]===i)?.[1]+" clean-up"),...(d.watch||[]).map(i=>"Timekeeper, "+WATCH.find(w=>w[0]===i)?.[1])];
-  if(d.lead_ws)claimed.push("Workshop: "+d.ws_title);
+  if(d.lead_ws)claimed.push("Workshop: "+d.ws_title);(d.night_roles||[]).forEach(r=>claimed.push(r+", Saturday night"));
   return `<section><h1>You're signed up</h1>
    ${d.status==="duplicate"?`<div class="msg">We already have a sign-up for ${esc(d.email)}. Your new answers were saved for the organizer to merge, so nothing is lost. Write to ${contactTxt()} if you want something changed quickly.</div>`:`<div class="msg ok">Thank you, ${esc(d.name)}. Your answers are in the organizer's sheet${d.unconfirmed?" (we could not read the confirmation, so please watch for an email from us in a day or two)":""}.</div>`}
    ${d.full&&d.full.length?`<div class="msg err">These filled up while you were signing up, so they were not saved: ${d.full.map(esc).join(", ")}. Write to ${contactTxt()} to choose something else.</div>`:""}
@@ -566,7 +573,7 @@ function validateJoin(d){
   if(!d.email.trim()||!/^\S+@\S+\.\S+$/.test(d.email.trim()))bad.push("Add a valid email so we can send your confirmation.");
   if(!d.norms)bad.push("Please confirm you have read the community norms.");
   if((d.ride_to!=="none"||d.ride_from!=="none")&&(!d.ride_area.trim()||!d.ride_contact.trim()))bad.push("For rides, add where you are and how to reach you.");
-  if(!(d.cook||[]).length&&!(d.clean||[]).length&&!(d.watch||[]).length&&!d.lead_ws)bad.push("Please choose at least one slot: a meal crew, leading a workshop, or a basecamp job.");
+  if(!(d.cook||[]).length&&!(d.clean||[]).length&&!(d.watch||[]).length&&!(d.night_roles||[]).length&&!d.lead_ws)bad.push("Please choose at least one slot: a meal crew, leading a workshop, a basecamp job, or a party or bonfire role.");
   if(d.lead_ws){if(!d.ws_title.trim())bad.push("Add a title for your workshop.");if(!d.ws_blurb.trim())bad.push("Say what people will do in your workshop.");if(!d.ws_origin.trim())bad.push("Add where your practice comes from, as our norms ask.")}
   return bad;
 }
@@ -580,7 +587,7 @@ async function submitJoin(){
   const payload={type:"signup",id:S.subId||(S.subId=uid()),name:d.name.trim(),email:d.email.trim(),phone:d.phone.trim(),
     arrive:ARRIVE[d.arrive],leave:LEAVE[d.leave],diets:(d.diets||[]).join(", "),allergies:d.allergies.trim(),dietNote:d.dietNote.trim(),
     ride_to:L(d.ride_to),ride_from:L(d.ride_from),ride_area:d.ride_area.trim(),ride_seats:d.ride_seats,ride_contact:d.ride_contact.trim(),ride_note:d.ride_note.trim(),ride_flex:yn(d.ride_flex),
-    mattress:yn(d.mattress),firstaid:yn(d.firstaid),firstaid_note:d.firstaid_note.trim(),bring:GEAR.map((g,i)=>[g,(d["gear_"+i]||"").replace(/\|/g,"/").trim()]).filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join(" | "),interests:(d.interests||[]).join(", "),
+    mattress:yn(d.mattress),firstaid:yn(d.firstaid),firstaid_note:d.firstaid_note.trim(),bring:GEAR.map((g,i)=>[g,(d["gear_"+i]||"").replace(/\|/g,"/").trim()]).filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join(" | "),interests:[...(d.interests||[]),(d.interests_other||"").replace(/,/g,";").trim()].filter(Boolean).join(", "),night_roles:d.night_roles||[],night_when:"Saturday night",
     creative:Math.max(0,+d.creative||0),back:Math.max(0,+d.back||0),notes:d.notes.trim(),norms:yn(d.norms),
     cook:d.cook||[],clean:d.clean||[],watch:d.watch||[],lead_ws:!!d.lead_ws,nom_fund:d.nom_fund,nom_title:(d.nom_title||"").trim(),nom_why:(d.nom_why||"").trim(),nom_link:(d.nom_link||"").trim(),nom_amount:d.nom_amount||""};
   if(d.lead_ws)Object.assign(payload,{ws_title:d.ws_title.trim(),ws_kind:d.ws_kind,ws_slot:SLOTNAME[d.ws_slot]||"Flexible",
@@ -604,7 +611,7 @@ async function copyJoin(){
     "Arriving: "+(ARRIVE[d.arrive]||"")+"; leaving: "+(LEAVE[d.leave]||""),
     "Food: "+[...(d.diets||[]),d.allergies,d.dietNote].filter(Boolean).join("; "),
     "Ride to camp: "+d.ride_to+"; home: "+d.ride_from+(d.ride_flex?" (flexible)":"")+(d.ride_area?"; area: "+d.ride_area:"")+(d.ride_seats?"; seats: "+d.ride_seats:"")+(d.ride_contact?"; contact: "+d.ride_contact:"")+(d.ride_note?"; "+d.ride_note:""),
-    "Mattress: "+(d.mattress?"yes":"no"),"First aid certified and willing to help: "+(d.firstaid?"yes"+(d.firstaid_note?" ("+d.firstaid_note+")":""):"no"),"Can bring: "+GEAR.map((g,i)=>d["gear_"+i]?g+": "+d["gear_"+i]:"").filter(Boolean).join("; "),"Interests: "+(d.interests||[]).join(", "),
+    "Mattress: "+(d.mattress?"yes":"no"),"First aid certified and willing to help: "+(d.firstaid?"yes"+(d.firstaid_note?" ("+d.firstaid_note+")":""):"no"),"Can bring: "+GEAR.map((g,i)=>d["gear_"+i]?g+": "+d["gear_"+i]:"").filter(Boolean).join("; "),"Interests: "+[...(d.interests||[]),d.interests_other].filter(Boolean).join(", "),"Saturday night party/bonfire: "+((d.night_roles||[]).length?(d.night_roles||[]).join(", "):"none"),
     "Fund idea: "+[d.nom_fund,d.nom_title,d.nom_why].filter(Boolean).join(" / "),"Gifts: Creative Fund $"+(+d.creative||0)+", Give-Back Fund $"+(+d.back||0),"Notes: "+d.notes,"",
     "Meals to cook: "+(d.cook||[]).map(i=>MEALS.find(m=>m[0]===i)[1]).join(", "),
     "Clean-up: "+(d.clean||[]).map(i=>MEALS.find(m=>m[0]===i)[1]).join(", "),

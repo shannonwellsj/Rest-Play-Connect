@@ -279,14 +279,14 @@ header.top.solid nav a.cta{background:#213D33;color:#fff;border-color:#213D33}
 .band:not(.pk):not(.am):not(.lk) .steps{margin-top:20px}
 .tags span{border-radius:99px}
 /* gallery: mixed arches, leaves and rounds */
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px;columns:auto;align-items:end}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;columns:auto;align-items:end}
 .gallery .photo{margin:0;box-shadow:0 20px 34px -24px rgba(60,30,15,.5);border:0;background:#e9dccb;aspect-ratio:4/3;border-radius:22px}
 .gallery .photo img{height:100%}
 .photo{border-radius:22px}
 .split .photo{border-radius:22px;aspect-ratio:4/3;width:100%}
 .split .photo img{height:100%}
 .origins{align-items:center}.origins p{margin:0 0 1.1em;line-height:1.75}
-.reel video{max-height:560px}.wide .photo{aspect-ratio:16/10;max-width:760px;margin-inline:auto}.comm h3{font:400 1.35rem var(--display);font-style:italic}.comm a{text-decoration-thickness:1px}
+.reel video{max-height:560px}.plainlist{margin:10px 0 14px;padding-left:1.2em;display:grid;gap:6px}.wide .photo{aspect-ratio:16/10;max-width:760px;margin-inline:auto}.comm h3{font:400 1.35rem var(--display);font-style:italic}.comm a{text-decoration-thickness:1px}
 .reels{display:flex;gap:clamp(14px,3vw,34px);justify-content:center;align-items:flex-end;flex-wrap:wrap}
 .reel{border-radius:24px;overflow:hidden;box-shadow:0 30px 50px -30px rgba(60,30,15,.55);background:#16261f}
 .reel.tall{border-radius:24px;max-width:300px;justify-self:center;margin-inline:auto}
@@ -422,6 +422,7 @@ const timeline=()=>[
 ];
 const NIGHT=["DJ","Party theme planner","Bonfire facilitator"];
 const MEDIA=["Photographer","Videographer","Storyteller or writer"];
+const NEEDGEAR=["Bedding","Sleeping pad or mattress","Headlamp or flashlight"];
 const GEARHINT=["For example: one portable speaker","For example: two bundles","For example: Codenames, Catan, a deck of cards","For example: string lights, streamers","For example: watercolors, pastels, large paper","Anything else you would like to share"];
 const S={live:null,drafts:{},done:null,sending:false,pending:false};
 const toast=t=>{const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,4200)};
@@ -476,7 +477,7 @@ function banner(){
   if(!S.live)return `<div class="msg">Checking which spots are still open…</div>`;
   return "";
 }
-function deadlineBand(){return `<div class="band am" style="padding:14px 18px"><p><b>Sign up, pay and choose your slot by ${esc(fmtLong(CFG.deadline)||"the deadline")}.</b> We use that head count to reserve cabins and tell the meal crews how many people they are feeding. More details on cook crews and workshop planning go out by ${esc(fmtLong(CFG.details)||"mid-month")}.</p></div>`}
+function deadlineBand(){return `<div class="band am" style="padding:14px 18px"><p><b>Sign up, pay and choose your slot by ${esc(fmtLong(CFG.deadline)||"the deadline")}.</b> We use that head count to reserve cabins and tell the meal crews how many people they are feeding. More details on cook crews and workshop planning go out by ${esc(fmtLong(CFG.details)||"mid-month")}.</p><p><b>Space is limited to 60 participants.</b> Slots are first come, first served, so sign up soon to hold your place.</p></div>`}
 function needCards(){
   const n=needs();
   return `<div class="needs">${AREAS.map(a=>{const x=n[a.id],pct=x.total?Math.round(100*(x.total-x.open)/x.total):0;
@@ -566,7 +567,37 @@ function viewAbout(){
     <div class="gallery">${["acro","art","hug","firecircle","board","cabin","stream","kitchen","bunks","lodge","sunrise","canopy","artEve","fire"].map(k=>pic(k)).join("")}</div></section>`;
 }
 
-/* Add listings here: {name:"", what:"", url:"https://..."} (url optional) */
+function viewPlanning(){
+  return `
+  <section><div class="eyebrow">Planning</div><h1>Planning your weekend</h1>
+    <p class="lead">Everything about where we will be and what to bring.</p></section>
+  <section class="split">
+    <div class="story">
+      <h2>Where we will be</h2>
+      <p>The camp is <b>Catoctin Quaker Camp in Thurmont, Maryland</b>, about an hour and a half to two hours from Washington, DC. Need a ride or have room in your car? The <a href="#join">sign-up form</a> has a ride share section.</p>
+      <p>Catoctin Quaker Camp was established in 1958. Its 385 acres are mostly forest, on Frederick County's South Mountain formation, next to the Frederick City watershed, which is full of beautiful trails.</p>
+      <p>Catoctin Mountain National Park, Cunningham Falls State Park and Gambrill State Park are all within a 10 to 15 minute drive.</p>
+    </div>
+    ${pic("cabin")}
+  </section>
+  <section><h2>What is at camp</h2>
+    <div class="grid">
+      <div class="card comm"><h3>Sleeping</h3><p class="small">8 rustic cabins, plus restrooms with showers.</p></div>
+      <div class="card comm"><h3>Food</h3><p class="small">A kitchen and dining hall, where the meal crews cook together.</p></div>
+      <div class="card comm"><h3>Gathering</h3><p class="small">A group fire pit and an art shed.</p></div>
+      <div class="card comm"><h3>Water and wandering</h3><p class="small">A pond, a bathhouse, and plenty of land to explore across 385 acres.</p></div>
+    </div>
+    <div class="gallery">${["firecircle","canopy","stream"].map(k=>pic(k)).join("")}</div></section>
+  <section class="split">
+    <div class="band lk"><h2>What to bring</h2>
+      <ul class="plainlist"><li>A sleeping mattress, unless you borrow one from the camp when you sign up</li><li>Bedding</li><li>Basic toiletries</li><li>A headlamp or flashlight</li><li>Clothes for chilly nights and hot days</li></ul>
+      <p class="small">A more detailed list will be shared closer to the date.</p></div>
+    <div class="band am"><h2>Need to borrow something?</h2>
+      <p>On the <a href="#join">sign-up form</a> you can ask the community to lend you bedding, a sleeping pad or mattress, or a headlamp or flashlight. You can also borrow one of the camp's mattresses while they last, first come, first served.</p>
+      <p>Space is limited to 60 participants, so sign up early.</p></div>
+  </section>`;
+}
+/* Add listings here:{name:"", what:"", url:"https://..."} (url optional) */
 const COMM_GATHERINGS=[
   {name:"Mindful Sundays",what:"One of the communities some of us come from."},
   {name:"Downtown Dharma",what:"One of the communities some of us come from."},
@@ -654,7 +685,10 @@ function viewJoin(){
     </fieldset>
     <fieldset><legend>Sleeping and shared gear</legend>
       <label class="opt" style="justify-self:start"><input type="checkbox" name="mattress" ${v.mattress?"checked":""}>I'd like to borrow a mattress</label>
-      <p class="hint">${cap} mattresses are available, first come, first served${LV()?`. ${Math.min(mrq,cap)} of ${cap} are reserved${mrq>=cap?", so you would join the waitlist":""}`:""}. Bring your own bedding.</p>
+      <p class="hint">${cap} mattresses are available, first come, first served${LV()?`. ${Math.min(mrq,cap)} of ${cap} are reserved${mrq>=cap?", so you would join the waitlist":""}`:""}. Bring your own bedding unless you request some below.</p>
+      <div class="small" style="font-weight:600">Things I'd like to borrow from the community</div>
+      <p class="hint">Tick anything you would like someone to lend you for the weekend. The organizers will match requests with offers.</p>
+      <div class="opts">${NEEDGEAR.map(g=>opt("need_gear",g,arr("need_gear").includes(g),g)).join("")}</div>
       <div class="small" style="font-weight:600">Shared gear I can bring</div>
       <p class="hint">Be as specific as you like, so we don't end up with five of the same thing. Leave a line blank if you're not bringing that. Others' offers show underneath.</p>
       ${GEAR.map((g,i)=>{const have=LV()&&LV().gear?LV().gear[g]:null;return `<div class="gear"><label class="f" for="gr-${i}"><b>${esc(g)}</b><input id="gr-${i}" name="gear_${i}" type="text" value="${esc(v["gear_"+i]||"")}" placeholder="${esc(GEARHINT[i])}"></label><div class="hint">${have&&have.length?"Already offered: "+have.map(esc).join(", "):(LV()?"Nobody has listed anything yet.":"")}</div></div>`}).join("")}
@@ -780,7 +814,7 @@ async function submitJoin(){
   const payload={type:"signup",id:S.subId||(S.subId=uid()),name:d.name.trim(),email:d.email.trim(),phone:d.phone.trim(),
     arrive:ARRIVE[d.arrive],leave:LEAVE[d.leave],diets:(d.diets||[]).join(", "),allergies:d.allergies.trim(),dietNote:d.dietNote.trim(),
     ride_to:L(d.ride_to),ride_from:L(d.ride_from),ride_area:d.ride_area.trim(),ride_seats:d.ride_seats,ride_contact:d.ride_contact.trim(),ride_note:d.ride_note.trim(),ride_flex:yn(d.ride_flex),
-    mattress:yn(d.mattress),firstaid:yn(d.firstaid),firstaid_note:d.firstaid_note.trim(),bring:GEAR.map((g,i)=>[g,(d["gear_"+i]||"").replace(/\|/g,"/").trim()]).filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join(" | "),interests:[...(d.interests||[]),(d.interests_other||"").replace(/,/g,";").trim()].filter(Boolean).join(", "),night_roles:d.night_roles||[],night_when:"Saturday night",media_roles:d.media_roles||[],media_note:(d.media_note||"").trim(),
+    mattress:yn(d.mattress),firstaid:yn(d.firstaid),firstaid_note:d.firstaid_note.trim(),bring:GEAR.map((g,i)=>[g,(d["gear_"+i]||"").replace(/\|/g,"/").trim()]).filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join(" | "),interests:[...(d.interests||[]),(d.interests_other||"").replace(/,/g,";").trim()].filter(Boolean).join(", "),night_roles:d.night_roles||[],night_when:"Saturday night",media_roles:d.media_roles||[],need_gear:d.need_gear||[],media_note:(d.media_note||"").trim(),
     creative:Math.max(0,+d.creative||0),back:Math.max(0,+d.back||0),notes:d.notes.trim(),norms:yn(d.norms),
     cook:d.cook||[],clean:d.clean||[],watch:d.watch||[],lead_ws:!!d.lead_ws,nom_fund:d.nom_fund,nom_title:(d.nom_title||"").trim(),nom_why:(d.nom_why||"").trim(),nom_link:(d.nom_link||"").trim(),nom_amount:d.nom_amount||""};
   if(d.lead_ws)Object.assign(payload,{ws_title:d.ws_title.trim(),ws_kind:d.ws_kind,ws_slot:SLOTNAME[d.ws_slot]||"Flexible",
@@ -834,11 +868,11 @@ function downloadWeek(){
 }
 
 /* ---------- router ---------- */
-const ROUTES={home:viewHome,about:viewAbout,schedule:viewSchedule,communities:viewCommunities,join:viewJoin};
-const LABEL={home:"Home",about:"About",schedule:"Schedule",communities:"Communities",join:"Sign up"};
+const ROUTES={home:viewHome,about:viewAbout,schedule:viewSchedule,planning:viewPlanning,communities:viewCommunities,join:viewJoin};
+const LABEL={home:"Home",about:"About",schedule:"Schedule",planning:"Planning",communities:"Communities",join:"Sign up"};
 const route=()=>{const h=location.hash.replace("#","");if(h==="help"||h==="rides"||h==="funds"||h.startsWith("help-"))return"join";return ROUTES[h]?h:"home"};
 const RIDGEHTML=`<div class="ridge" aria-hidden="true"><svg viewBox="0 0 1440 150" preserveAspectRatio="none"><path d="M-40 150 L-40 116 L-40 116 Q-14 102 -25 83 L-9 87 Q-8 66 -18 54 L-4 58 Q-1 36 2 19 Q6 36 9 58 L23 54 Q13 66 14 87 L30 83 Q20 102 45 116 L25 116 Q53 99 42 76 L58 81 Q60 55 49 40 L64 45 Q68 19 71 -2 Q75 19 79 45 L94 40 Q83 55 84 81 L101 76 Q90 99 118 116 L98 116 Q131 102 117 83 L137 87 Q139 66 126 54 L144 58 Q148 36 153 19 Q157 36 161 58 L179 54 Q166 66 168 87 L188 83 Q175 102 208 116 L166 116 Q187 99 178 76 L191 81 Q192 55 184 40 L195 45 Q198 19 201 -2 Q203 19 206 45 L217 40 Q209 55 210 81 L223 76 Q215 99 236 116 L225 116 Q251 103 241 84 L256 88 Q258 67 248 55 L261 59 Q265 38 268 21 Q272 38 275 59 L289 55 Q279 67 280 88 L296 84 Q285 103 311 116 L283 116 Q317 103 304 85 L324 89 Q327 69 313 58 L331 62 Q336 42 340 26 Q345 42 350 62 L368 58 Q354 69 357 89 L377 85 Q363 103 398 116 L371 116 Q402 103 389 85 L408 89 Q410 69 398 58 L415 62 Q419 42 423 26 Q427 42 431 62 L448 58 Q436 69 438 89 L457 85 Q444 103 476 116 L446 116 Q470 106 460 91 L475 94 Q476 78 467 69 L479 72 Q482 55 486 42 Q489 55 492 72 L505 69 Q495 78 497 94 L511 91 Q501 106 525 116 L509 116 Q539 104 527 87 L546 91 Q548 72 535 62 L552 66 Q556 47 560 32 Q564 47 568 66 L585 62 Q572 72 574 91 L593 87 Q581 104 612 116 L593 116 Q627 101 613 79 L634 83 Q636 59 622 46 L640 51 Q645 27 649 7 Q654 27 658 51 L676 46 Q663 59 665 83 L685 79 Q672 101 705 116 L663 116 Q698 102 684 83 L705 87 Q707 66 693 54 L712 58 Q717 36 722 19 Q726 36 731 58 L750 54 Q736 66 738 87 L759 83 Q745 102 781 116 L735 116 Q771 107 756 95 L778 98 Q780 84 766 77 L785 79 Q790 66 794 55 Q799 66 804 79 L823 77 Q809 84 811 98 L832 95 Q818 107 854 116 L836 116 Q862 103 851 85 L867 89 Q869 69 858 58 L872 62 Q876 42 879 26 Q883 42 886 62 L900 58 Q890 69 891 89 L907 85 Q897 103 923 116 L903 116 Q932 101 920 80 L937 84 Q939 61 928 49 L943 53 Q947 30 950 11 Q954 30 958 53 L973 49 Q962 61 964 84 L981 80 Q969 101 997 116 L982 116 Q1011 104 1000 87 L1017 90 Q1019 72 1007 62 L1023 65 Q1027 46 1031 31 Q1034 46 1038 65 L1054 62 Q1042 72 1044 90 L1062 87 Q1050 104 1079 116 L1061 116 Q1093 104 1081 86 L1100 90 Q1102 70 1089 60 L1106 63 Q1110 44 1114 28 Q1119 44 1123 63 L1140 60 Q1127 70 1129 90 L1148 86 Q1136 104 1167 116 L1156 116 Q1179 100 1170 77 L1184 81 Q1185 56 1176 42 L1188 46 Q1192 21 1195 0 Q1198 21 1201 46 L1213 42 Q1204 56 1206 81 L1220 77 Q1210 100 1234 116 L1211 116 Q1233 106 1224 93 L1237 96 Q1238 81 1230 72 L1241 75 Q1244 60 1247 48 Q1250 60 1253 75 L1264 72 Q1256 81 1257 96 L1270 93 Q1261 106 1283 116 L1265 116 Q1291 102 1280 81 L1296 85 Q1298 62 1287 50 L1301 54 Q1305 32 1308 13 Q1311 32 1315 54 L1329 50 Q1318 62 1320 85 L1335 81 Q1325 102 1351 116 L1328 116 Q1361 100 1348 77 L1367 82 Q1370 57 1356 43 L1374 48 Q1378 23 1383 2 Q1387 23 1392 48 L1409 43 Q1396 57 1398 82 L1418 77 Q1405 100 1438 116 L1404 116 Q1434 100 1422 78 L1440 82 Q1442 57 1430 44 L1447 48 Q1451 23 1455 3 Q1459 23 1463 48 L1479 44 Q1467 57 1469 82 L1487 78 Q1475 100 1506 116 L1477 116 Q1504 103 1493 84 L1510 88 Q1512 67 1501 56 L1515 60 Q1519 39 1523 22 Q1526 39 1530 60 L1545 56 Q1534 67 1536 88 L1552 84 Q1541 103 1569 116 L1520 116 L1520 150 Z" fill="rgba(22,44,35,.78)"/><path d="M-40 150 L-40 142 L-40 142 Q-14 133 -24 121 L-8 123 Q-7 109 -17 102 L-3 104 Q0 90 4 79 Q8 90 11 104 L25 102 Q15 109 16 123 L32 121 Q22 133 48 142 L35 142 Q62 134 51 123 L67 125 Q69 113 59 106 L73 108 Q76 96 80 86 Q83 96 87 108 L101 106 Q91 113 92 125 L108 123 Q98 134 124 142 L102 142 Q131 136 120 128 L137 130 Q139 121 128 116 L143 118 Q147 109 151 102 Q155 109 159 118 L174 116 Q163 121 164 130 L182 128 Q170 136 199 142 L166 142 Q194 134 183 122 L199 125 Q201 112 190 105 L205 107 Q208 94 212 84 Q216 94 219 107 L234 105 Q223 112 225 125 L241 122 Q230 134 258 142 L239 142 Q260 137 251 130 L264 132 Q266 124 257 120 L268 122 Q271 114 274 108 Q277 114 280 122 L291 120 Q283 124 284 132 L297 130 Q288 137 310 142 L291 142 Q311 137 303 131 L315 132 Q317 125 309 121 L320 122 Q322 115 325 109 Q328 115 331 122 L342 121 Q333 125 335 132 L347 131 Q339 137 360 142 L343 142 Q373 138 361 132 L379 133 Q381 126 369 123 L385 124 Q389 117 393 112 Q397 117 401 124 L417 123 Q405 126 407 133 L425 132 Q413 138 443 142 L421 142 Q447 134 436 123 L452 125 Q453 113 443 106 L457 108 Q460 96 464 86 Q467 96 470 108 L484 106 Q474 113 475 125 L491 123 Q481 134 506 142 L489 142 Q518 132 507 119 L524 121 Q526 106 514 98 L530 101 Q534 85 538 73 Q542 85 546 101 L562 98 Q550 106 552 121 L570 119 Q558 132 588 142 L553 142 Q571 133 564 121 L574 124 Q576 110 568 103 L578 105 Q580 92 583 81 Q585 92 588 105 L597 103 Q590 110 591 124 L602 121 Q595 133 613 142 L590 142 Q609 136 601 128 L612 130 Q614 121 606 116 L616 118 Q618 109 621 102 Q623 109 626 118 L636 116 Q628 121 630 130 L641 128 Q633 136 652 142 L644 142 Q673 138 661 132 L679 133 Q681 127 669 123 L685 125 Q689 118 693 113 Q696 118 700 125 L716 123 Q704 127 706 133 L724 132 Q712 138 742 142 L725 142 Q749 134 740 123 L754 125 Q756 113 746 106 L759 108 Q762 96 765 86 Q768 96 772 108 L784 106 Q775 113 776 125 L791 123 Q781 134 805 142 L787 142 Q809 133 800 121 L813 124 Q815 110 806 103 L818 105 Q820 92 823 81 Q826 92 829 105 L841 103 Q832 110 833 124 L846 121 Q838 133 859 142 L836 142 Q859 134 850 122 L864 124 Q865 111 856 104 L868 107 Q872 94 875 83 Q878 94 881 107 L893 104 Q884 111 886 124 L900 122 Q890 134 914 142 L883 142 Q902 134 894 123 L906 125 Q907 112 899 106 L910 108 Q912 95 915 85 Q918 95 920 108 L931 106 Q923 112 924 125 L936 123 Q928 134 948 142 L934 142 Q960 133 950 121 L965 123 Q967 109 957 102 L970 104 Q974 90 977 79 Q981 90 984 104 L998 102 Q988 109 989 123 L1005 121 Q994 133 1020 142 L1012 142 Q1031 136 1023 127 L1035 129 Q1036 119 1028 114 L1039 116 Q1041 106 1044 98 Q1047 106 1049 116 L1060 114 Q1052 119 1053 129 L1065 127 Q1057 136 1077 142 L1057 142 Q1079 134 1070 122 L1083 124 Q1085 111 1076 104 L1088 106 Q1091 93 1094 82 Q1097 93 1100 106 L1111 104 Q1103 111 1104 124 L1117 122 Q1109 134 1131 142 L1108 142 Q1127 133 1119 120 L1131 123 Q1132 109 1124 101 L1134 104 Q1137 90 1140 78 Q1142 90 1145 104 L1155 101 Q1147 109 1149 123 L1160 120 Q1152 133 1172 142 L1161 142 Q1186 137 1176 130 L1191 132 Q1193 124 1183 120 L1196 122 Q1200 114 1203 108 Q1207 114 1210 122 L1224 120 Q1213 124 1215 132 L1230 130 Q1220 137 1246 142 L1233 142 Q1258 138 1248 131 L1263 132 Q1265 125 1255 122 L1269 123 Q1272 116 1275 110 Q1279 116 1282 123 L1295 122 Q1285 125 1287 132 L1302 131 Q1292 138 1317 142 L1308 142 Q1326 136 1319 128 L1329 130 Q1331 121 1323 116 L1333 117 Q1335 108 1338 101 Q1340 108 1343 117 L1352 116 Q1345 121 1346 130 L1357 128 Q1350 136 1368 142 L1348 142 Q1366 134 1359 122 L1370 125 Q1372 112 1364 105 L1374 107 Q1377 94 1379 84 Q1382 94 1384 107 L1394 105 Q1387 112 1388 125 L1399 122 Q1392 134 1411 142 L1392 142 Q1418 134 1408 124 L1423 126 Q1425 114 1415 107 L1428 110 Q1432 98 1435 88 Q1438 98 1442 110 L1455 107 Q1445 114 1447 126 L1462 124 Q1452 134 1477 142 L1445 142 Q1475 136 1463 128 L1481 130 Q1483 121 1471 116 L1487 118 Q1491 109 1495 102 Q1499 109 1503 118 L1519 116 Q1507 121 1509 130 L1527 128 Q1515 136 1545 142 L1520 142 L1520 150 Z" fill="#FBF4E8"/></svg></div>`;
-const PBS={about:["canopy","Our story","Rest, play, connect"],schedule:["firecircle","The weekend","Time in the woods"],communities:["hug","Beyond the weekend","Our wider circle"],join:["nightyoga","Join us","Come as you are"]};
+const PBS={about:["canopy","Our story","Rest, play, connect"],schedule:["firecircle","The weekend","Time in the woods"],planning:["bunks","Catoctin Quaker Camp","Our home in the woods"],communities:["hug","Beyond the weekend","Our wider circle"],join:["nightyoga","Join us","Come as you are"]};
 const PB=r=>PBS[r]&&!S.done?`<div class="pagebanner">${rawimg(PBS[r][0],false)}<div class="pb-in"><span>${PBS[r][1]}</span><b>${PBS[r][2]}</b></div>${RIDGEHTML}</div>`:(PBS[r]?`<div class="pagebanner">${rawimg("nightyoga",false)}<div class="pb-in"><span>Thank you</span><b>See you in the woods</b></div>${RIDGEHTML}</div>`:"");
 function render(){
   const r=route();

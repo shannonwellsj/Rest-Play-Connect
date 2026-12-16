@@ -329,7 +329,7 @@ input[type=text],input[type=email],input[type=tel],input[type=number],textarea,s
 "use strict";
 /* ====== SETUP: fill in these two values ====== */
 const ENDPOINT="https://script.google.com/macros/s/AKfycbwHFaAqTCCSiDXQzv2F5FjuefdlUOFQr48GmlbwoxoAFV878-QXKmVP9vTXtuAdr-8/exec";   /* the Google Apps Script web app URL */
-const CONTACT="PASTE_ORGANIZER_EMAIL_HERE";      /* shown on the page for questions */
+const CONTACT="shannonwellsj@gmail.com";      /* shown on the page for questions */
 /* ============================================= */
 const LIVEOK=/^https:\/\/script\.google\.com\//.test(ENDPOINT);
 const CFG={start:"",end:"",venue:"",contact:CONTACT,deadline:"2027-03-01",details:"2027-03-15",base:125,creative:10,back:10,payInfo:"Venmo @Shannon-Johnson-463",mattresses:12,maxPerSlot:2};
@@ -571,7 +571,8 @@ const COMM_GATHERINGS=[
   {name:"Mindful Sundays",what:"One of the communities some of us come from."},
   {name:"Downtown Dharma",what:"One of the communities some of us come from."},
   {name:"Interfusion",what:"A festival community that many of us know and love."},
-  {name:"Sunrise dance parties",what:"Where much of this community began: dancing, silliness and breakfast together."}
+  {name:"Sunrise dance parties",what:"Where much of this community began: dancing, silliness and breakfast together."},
+  {name:"Solidarity dinners in DC",what:"Community dinners in DC that bring people together around food and mutual support."}
 ];
 const COMM_PEOPLE=[];
 function viewCommunities(){

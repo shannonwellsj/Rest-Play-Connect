@@ -179,8 +179,8 @@ tr:last-child td{border-bottom:0}
 --lake-t:#E0ECE6;--amber-t:#F9E8CC;--coral-t:#F8DDD0;--pink-t:#F1DDDF;--leaf-t:#DDE8DC;
 --lake-f:#6FA79B;--amber-f:#E3A34F;--coral-f:#D9794F;--pink-f:#C58A97;--leaf-f:#7FA182;
 --body:'Plus Jakarta Sans','Figtree','Segoe UI',system-ui,sans-serif;--display:'Fraunces','Gelasio',Georgia,serif;color-scheme:light}
-html{overflow-x:clip;scroll-behavior:smooth;--rb:clamp(16px,.76vw + 9px,30px);font-size:clamp(15px,.62vw + 9px,27px)}
-body{overflow-x:clip;font-family:var(--body);font-size:1rem;line-height:1.6;padding-inline:clamp(22px,7vw,160px)!important;color:var(--ink);
+html{overflow-x:clip;scroll-behavior:smooth;--rb:clamp(16px,.76vw + 9px,30px);font-size:clamp(15px,.5vw + 9.2px,25px)}
+body{overflow-x:clip;font-family:var(--body);font-size:1rem;line-height:1.6;padding-inline:clamp(22px,8vw,200px)!important;color:var(--ink);
 background:linear-gradient(180deg,#FBF4E8 0,#FBF4E8 700px,#F8E4D0 1500px,#F2D8C3 2300px,#E4E8D7 3300px,#F7EBDC 4400px,#EAD9C3 100%);background-color:#FBF4E8}
 body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.10;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22220%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 .25  0 0 0 0 .18  0 0 0 0 .1  0 0 0 .55 0%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url%28%23n%29%22/%3E%3C/svg%3E")}
 h1,h2,h3,legend,.brand{font-family:var(--display);font-optical-sizing:auto}
@@ -191,7 +191,7 @@ h2{font-size:clamp(2rem,3vw,3.1rem);line-height:1.08;padding-top:26px;position:r
 h2::before{content:"";position:absolute;left:0;top:0;width:44px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2244%22 height=%2212%22 viewBox=%220 0 44 12%22 fill=%22none%22 stroke=%22%23C8643F%22 stroke-width=%221.5%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M1 6q5.5-8 11 0t11 0 11 0 10 0%22/%3E%3C/svg%3E") no-repeat;border-radius:0}
 .eyebrow{font:700 .72rem var(--body);letter-spacing:.28em;color:var(--coral)}
 .lead{font-size:1.15rem;color:var(--muted);max-width:60ch;line-height:1.7}
-main{padding-top:0;gap:clamp(48px,6vw,96px);max-width:64rem;width:100%}
+main{padding-top:0;gap:clamp(56px,7vw,112px);max-width:64rem;width:100%}
 a{color:var(--leaf)}
 /* header floats over photos, turns solid on scroll */
 header.top{position:fixed;left:0;right:0;top:0;margin:0;background:linear-gradient(180deg,rgba(12,28,22,.55),rgba(12,28,22,0));border:0;padding-inline:max(18px,calc(50vw - 32rem + 18px));transition:background .35s,box-shadow .35s}
@@ -296,6 +296,9 @@ header.top.solid nav a.cta{background:#213D33;color:#fff;border-color:#213D33}
 .capbar{height:12px;border-radius:99px;background:rgba(33,61,51,.14);overflow:hidden;margin-top:12px}
 .capbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#E3A34F,#C8643F)}
 .capfull{color:#7a2d14}
+.grid,.gallery,.cards{gap:clamp(16px,1.8vw,30px)}
+.band{padding-block:clamp(22px,2.4vw,40px)}
+fieldset{gap:clamp(12px,1.2vw,18px)}
 /* norms on two rows */
 .grid:has(>.norm){grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:clamp(12px,1.2vw,22px)}
 @media (min-width:1000px){.grid:has(>.norm){grid-template-columns:repeat(4,1fr)}}
@@ -345,7 +348,7 @@ const ENDPOINT="https://script.google.com/macros/s/AKfycbwHFaAqTCCSiDXQzv2F5Fjue
 const CONTACT="shannonwellsj@gmail.com";      /* shown on the page for questions */
 /* ============================================= */
 const LIVEOK=/^https:\/\/script\.google\.com\//.test(ENDPOINT);
-const CFG={start:"2027-05-14",end:"2027-05-16",venue:"",contact:CONTACT,deadline:"2027-03-01",details:"2027-03-15",base:125,maxPeople:60,creative:10,back:10,payInfo:"Venmo @Shannon-Johnson-463",mattresses:12,maxPerSlot:2};
+const CFG={start:"2027-05-14",end:"2027-05-16",venue:"",contact:CONTACT,deadline:"2027-03-01",details:"2027-03-15",base:125,maxPeople:60,maxCamp:20,creative:10,back:10,payInfo:"Venmo @Shannon-Johnson-463",mattresses:12,maxPerSlot:2};
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const IMG={
@@ -372,7 +375,7 @@ const AREAS=[
 ];
 const INTERESTS=["Meditation","Yoga","Acro-yoga","Art","Dance","Contact improv","Nature","Games","Breath and energy work","Ceremony","Authentic relating","Journaling","Music","Cooking together"];
 const DIETS=["Vegetarian","Vegan","Gluten-free","Dairy-free","Nut-free","Pescatarian","Halal","Kosher","No pork"];
-const GEAR=["Speakers","Firewood","Board games or cards","Dance party decorations","Art supplies","Other"];
+const GEAR=["Speakers","Board games or cards","Dance party decorations","Art supplies","Other"];
 const NORMS=[
  ["“Yes, and” energy","No idea is stupid. It just may not be for you."],
  ["Consent","Sessions with touch or sensitive emotional topics are flagged ahead, and consent is practiced in the room."],
@@ -437,7 +440,7 @@ const timeline=()=>[
 const NIGHT=["DJ","Party theme planner","Bonfire facilitator"];
 const MEDIA=["Photographer","Videographer","Storyteller or writer"];
 const NEEDGEAR=["Bedding","Sleeping pad or mattress","Headlamp or flashlight"];
-const GEARHINT=["For example: one portable speaker","For example: two bundles","For example: Codenames, Catan, a deck of cards","For example: string lights, streamers","For example: watercolors, pastels, large paper","Anything else you would like to share"];
+const GEARHINT=["For example: one portable speaker","For example: Codenames, Catan, a deck of cards","For example: string lights, streamers","For example: watercolors, pastels, large paper","Anything else you would like to share"];
 const S={live:null,drafts:{},done:null,sending:false,pending:false};
 const toast=t=>{const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,4200)};
 const contactTxt=()=>LIVECONTACT()?esc(CFG.contact):"the organizer";
@@ -496,10 +499,10 @@ const CAPI=()=>{const c=LV()&&LV().capacity;if(!c)return null;const cap=+c.cap||
   return {cap,cabin,camp,campCap:cc,left:Math.max(0,cap-cabin),cabinFull:cabin>=cap,campFull:cc!==null&&camp>=cc}};
 function capLine(){
   const k=CAPI(),cap=+CFG.maxPeople||60;
-  if(!k)return `<p><b>Space is limited to ${cap} participants.</b> Cabin spots are first come, first served, so sign up soon to hold your place. Once the cabins are full, you can still join by camping.</p>`;
+  if(!k)return `<p><b>Space is limited.</b> There are ${cap} cabin spots and ${+CFG.maxCamp||20} spaces for tents, first come, first served, so sign up soon to hold your place. Once the cabins are full, you can still join by camping.</p>`;
   const bar=`<div class="capbar" role="img" aria-label="${k.cabin} of ${k.cap} cabin spots taken"><i style="width:${Math.min(100,Math.round(100*k.cabin/k.cap))}%"></i></div>`;
   if(k.cabinFull)return `<p class="capfull"><b>All ${k.cap} cabin spots are taken.</b> ${k.campFull?`Camping is full too. Write to ${contactTxt()} to join the waitlist.`:`You can still join us by camping: bring a tent and sleeping gear, choose “Camping” on the <a href="#join">sign-up form</a>, and you are part of everything.`}</p>${bar}`;
-  return `<p><b>Space is limited to ${k.cap} participants.</b> ${k.left} of ${k.cap} cabin spots are still open, first come, first served. Once the cabins are full, you can still join by camping.</p>${bar}`;
+  return `<p><b>Space is limited.</b> ${k.left} of ${k.cap} cabin spots are still open${k.campCap!==null?`, plus ${Math.max(0,k.campCap-k.camp)} of ${k.campCap} spaces for tents`:""}, first come, first served. Once the cabins are full, you can still join by camping.</p>${bar}`;
 }
 function deadlineBand(){return `<div class="band am" style="padding:14px 18px"><p><b>Sign up, pay and choose your slot by ${esc(fmtLong(CFG.deadline)||"the deadline")}.</b> We use that head count to reserve cabins and tell the meal crews how many people they are feeding. More details on cook crews and workshop planning go out by ${esc(fmtLong(CFG.details)||"mid-month")}.</p>${capLine()}</div>`}
 function needCards(){
@@ -580,7 +583,7 @@ function viewAbout(){
     ${pic("rooftop")}
   </section>
   <section class="split">
-    <div class="band pk"><h2>New in 2026: optional funds</h2><p>This year there are two optional payments you can add at sign-up. One supports community workshops and ideas outside the weekend itself. The other supports a DC-based organization, chosen by a vote at the weekend. Neither is required. You can add a gift and suggest where the money goes on the <a href="#join">sign-up form</a>.</p></div>
+    <div class="band pk"><h2>New in 2026: optional funds</h2><p>This year there are two optional payments you can add at sign-up. You can give to one, both or neither. The DC Give-Back Fund is combined into one gift to a single DC-based organization, which we choose together as a group at the opening ceremony. The Community Creative Fund is a standing pool that carries into next year, and participants can access it for community workshops and ideas. Neither is required. You can add a gift, and suggest a DC-based organization, on the <a href="#join">sign-up form</a>.</p></div>
     <div class="band lk"><h2>Co-created by everyone</h2><p>This is fundamentally a community co-created event. If you want something from the weekend and don't see it, feel free to propose it: a workshop, a ritual, a game, a meal, a norm, a shared childcare setup.</p><p>Questions or ideas? Write to Shannon${LIVECONTACT()?" at <b>"+esc(CFG.contact)+"</b>":""}.</p></div></section>
   <section class="band"><h2>A workshop can be almost anything</h2>
     <div class="tags">${["Art","Dance","Contact improv","Tea ceremony","Nature walks","Yoga","Acroyoga","Authentic relating","Play","Music","Meditation","Journaling","Forest bathing","Breath work","Games","Anything in between"].map(t=>`<span>${esc(t)}</span>`).join("")}</div>
@@ -614,10 +617,11 @@ function viewPlanning(){
   <section class="split">
     <div class="band lk"><h2>What to bring</h2>
       <ul class="plainlist"><li>A sleeping mattress, unless you borrow one from the camp when you sign up</li><li>Bedding</li><li>If you are camping: a tent</li><li>Basic toiletries</li><li>A headlamp or flashlight</li><li>Clothes for chilly nights and hot days</li></ul>
+      <p class="small">No need to bring firewood. We will buy it at the camp.</p>
       <p class="small">A more detailed list will be shared closer to the date.</p></div>
     <div class="band am"><h2>Need to borrow something?</h2>
       <p>On the <a href="#join">sign-up form</a> you can ask the community to lend you bedding, a sleeping pad or mattress, or a headlamp or flashlight. You can also borrow one of the camp's mattresses while they last, first come, first served.</p>
-      <p>Space is limited to 60 participants in the cabins, so sign up early. Once the cabins are full, you can still join by camping: bring a tent and sleeping gear, and choose “Camping” on the sign-up form.</p></div>
+      <p>There are 60 cabin spots and 20 spaces for tents, first come, first served, so sign up early. Once the cabins are full, you can still join by camping: bring a tent and sleeping gear, and choose “Camping” on the sign-up form.</p></div>
   </section>`;
 }
 /* Add listings here:{name:"", what:"", url:"https://..."} (url optional) */
@@ -642,9 +646,9 @@ function viewSchedule(){
   const max=+CFG.maxPerSlot||2,ws=LV()?LV().ws:[];
   const placedNames=Object.values(SLOTNAME);
   const flex=ws.filter(w=>!placedNames.includes(w.slot));
-  const card=w=>`<div class="ws k-${esc(String(w.kind||"").toLowerCase())}"><div class="row"><span class="chip">${esc(w.kind||"Session")}</span>${!placedNames.includes(w.slot)?'<span class="chip" style="--c:var(--amber)">Flexible time</span>':""}${w.touch==="Yes"?'<span class="chip" style="--c:var(--coral)">Touch or sensitive topics</span>':""}</div>
-      <h3>${esc(w.title)}</h3><p class="small">${esc(w.blurb)}</p>
-      <p class="small muted">${w.origin?`<b>Where it comes from:</b> ${esc(w.origin)}`:""}${w.bring?` · <b>Bring or wear:</b> ${esc(w.bring)}`:""}${w.cap?` · <b>Max:</b> ${esc(w.cap)}`:""}</p></div>`;
+  const card=w=>`<div class="ws k-${esc(String(w.kind||"").toLowerCase())}"><div class="row"><span class="chip">${esc(w.kind||"Session")}</span>${!placedNames.includes(w.slot)?'<span class="chip" style="--c:var(--amber)">Flexible time</span>':""}${w.touch==="Yes"?'<span class="chip" style="--c:var(--coral)">Involves touch</span>':""}${w.emotional==="Yes"?'<span class="chip" style="--c:var(--pink)">Emotionally sensitive topics</span>':""}</div>
+      <h3>${esc(w.title)}</h3>
+      <p class="small muted">${w.bring?`<b>Bring or wear:</b> ${esc(w.bring)}`:""}${w.cap?`${w.bring?" · ":""}<b>Max:</b> ${esc(w.cap)}`:""}</p></div>`;
   let html=`<section><h1>Draft schedule</h1><p class="lead">A proposal to react to. Each session slot holds at most ${max} choices, and anchors such as the hike and bonfire stand alone so nothing competes with them. Breaks are built in, and resting or exploring is always an option.</p>${banner()}
     <div class="row"><a class="btn primary" href="#join" data-act="lead" data-slot="">Propose a workshop</a><button class="btn" data-act="dlweek" type="button">Download schedule</button></div></section>`;
   if(flex.length)html+=`<section class="band am"><h2>Flexible workshops</h2><p class="lead">These leaders can fit where there is room. Organizers will place them as the schedule settles.</p><div>${flex.map(card).join("")}</div></section>`;
@@ -691,7 +695,7 @@ function viewJoin(){
       <label class="f" for="j-dn">Anything else the cooks should know<input id="j-dn" name="dietNote" type="text" value="${esc(v.dietNote||"")}"></label>
     </fieldset>
     <fieldset id="ride"><legend>Getting there</legend>
-      <p class="hint">Only the organizers see your contact details. They will match you with a driver or rider and email you.</p>
+      <p class="hint"><b>The organizers will not match people for rides.</b> After everyone signs up, we will share a spreadsheet so you can arrange rides with each other. Your name, area and the contact details you enter here will be in that shared sheet, so only add what you are comfortable sharing with the group.</p>
       ${ride("ride_to","To camp (at your arrival time above)")}${ride("ride_from","Home from camp (at your leaving time above)")}
       <label class="opt" style="justify-self:start"><input type="checkbox" name="ride_flex" ${v.ride_flex?"checked":""}>I'm flexible on timing and can match a driver or rider's schedule</label>
       <div class="two">
@@ -710,10 +714,13 @@ function viewJoin(){
       <label class="opt" style="justify-self:start"><input type="checkbox" name="mattress" ${v.mattress?"checked":""}>I'd like to borrow a mattress (cabins)</label>
       <p class="hint">${cap} mattresses are available, first come, first served${LV()?`. ${Math.min(mrq,cap)} of ${cap} are reserved${mrq>=cap?", so you would join the waitlist":""}`:""}. Bring your own bedding unless you request some below.</p>
       <div class="small" style="font-weight:600">Things I'd like to borrow from the community</div>
-      <p class="hint">Tick anything you would like someone to lend you for the weekend. The organizers will match requests with offers.</p>
+      <p class="hint">Tick anything you would like someone to lend you for the weekend. <b>The organizers will not match people.</b> After everyone signs up, we will share a spreadsheet of requests and offers so you can arrange it with each other.</p>
       <div class="opts">${NEEDGEAR.map(g=>opt("need_gear",g,arr("need_gear").includes(g),g)).join("")}</div>
+      <div class="small" style="font-weight:600">Things I can lend to someone else</div>
+      <p class="hint">If you have a spare, tick it here. People who ask to borrow will see your name and contact details in the shared spreadsheet.</p>
+      <div class="opts">${NEEDGEAR.map(g=>opt("offer_gear",g,arr("offer_gear").includes(g),g)).join("")}</div>
       <div class="small" style="font-weight:600">Shared gear I can bring</div>
-      <p class="hint">Be as specific as you like, so we don't end up with five of the same thing. Leave a line blank if you're not bringing that. Others' offers show underneath.</p>
+      <p class="hint">Be as specific as you like, so we don't end up with five of the same thing. Leave a line blank if you're not bringing that. Others' offers show underneath. Firewood is bought at the camp, so there is no need to bring it.</p>
       ${GEAR.map((g,i)=>{const have=LV()&&LV().gear?LV().gear[g]:null;return `<div class="gear"><label class="f" for="gr-${i}"><b>${esc(g)}</b><input id="gr-${i}" name="gear_${i}" type="text" value="${esc(v["gear_"+i]||"")}" placeholder="${esc(GEARHINT[i])}"></label><div class="hint">${have&&have.length?"Already offered: "+have.map(esc).join(", "):(LV()?"Nobody has listed anything yet.":"")}</div></div>`}).join("")}
     </fieldset>
     <fieldset><legend>Your interests</legend>
@@ -740,13 +747,12 @@ function viewJoin(){
         </div>
         <div><div class="small" style="font-weight:600;margin-bottom:6px">Other times that would work for me</div>
           <div class="opts">${CHOICE.map(c=>opt("ws_works",c.id,arr("ws_works").includes(c.id),short(c))).join("")}</div></div>
-        <label class="f" for="w-blurb">What will people do?<textarea id="w-blurb" name="ws_blurb">${esc(v.ws_blurb||"")}</textarea></label>
-        <label class="f" for="w-origin">Where does this practice come from, and who should be credited?<input id="w-origin" name="ws_origin" type="text" value="${esc(v.ws_origin||"")}" placeholder="You will share this at the start of the session"></label>
+        <p class="hint"><b>At the start of your workshop, you are expected to share</b> what people will do and where the practice comes from, and to credit the people and traditions it comes from. There is nothing to write here for that.</p>
         <div class="two">
           <label class="f" for="w-bring">What should people bring or wear?<input id="w-bring" name="ws_bring" type="text" value="${esc(v.ws_bring||"")}"></label>
           <label class="f" for="w-cap">Max participants (optional)<input id="w-cap" name="ws_cap" type="number" min="1" value="${esc(v.ws_cap||"")}"></label>
         </div>
-        <div class="row"><label class="opt"><input type="checkbox" name="ws_touch" ${v.ws_touch?"checked":""}>Involves touch or sensitive emotional topics</label><label class="opt"><input type="checkbox" name="ws_seek" ${v.ws_seek?"checked":""}>I'm looking for a co-lead</label></div>
+        <div class="row"><label class="opt"><input type="checkbox" name="ws_touch" ${v.ws_touch?"checked":""}>Involves touch</label><label class="opt"><input type="checkbox" name="ws_emotional" ${v.ws_emotional?"checked":""}>Involves emotionally sensitive topics</label><label class="opt"><input type="checkbox" name="ws_seek" ${v.ws_seek?"checked":""}>I'm looking for a co-lead</label></div>
       </div>
       </div>
       <div class="sub" style="border-left:6px solid var(--lake-f)">
@@ -770,21 +776,19 @@ function viewJoin(){
     </fieldset>
     <fieldset><legend>Money and community funds</legend>
       <p>Base fee: <b>$${esc(CFG.base)}</b>. The two gifts below are optional.</p>
+      <p class="hint">You can give to either fund, both, or neither. <b>DC Give-Back Fund:</b> everything given here is combined into one gift to a single DC-based organization, which we choose together as a group at the opening ceremony. <b>Community Creative Fund:</b> a standing pool that carries into next year and that participants can access. There is nothing to decide for it now.</p>
       <div class="two">
-        <div><label class="f" for="j-cr">Community Creative Fund ($)<input id="j-cr" name="creative" type="number" min="0" step="1" value="${esc(v.creative??"")}" placeholder="Suggested ${esc(CFG.creative)}"></label><p class="hint">Supports community workshops and ideas outside the weekend itself: a dance night, a gathering, a workshop series. The group decides together at the weekend.</p></div>
-        <div><label class="f" for="j-bk">DC Give-Back Fund ($)<input id="j-bk" name="back" type="number" min="0" step="1" value="${esc(v.back??"")}" placeholder="Suggested ${esc(CFG.back)}"></label><p class="hint">Supports a DC-based organization, chosen by a vote at the weekend.</p></div>
+        <div><label class="f" for="j-cr">Community Creative Fund ($)<input id="j-cr" name="creative" type="number" min="0" step="1" value="${esc(v.creative??"")}" placeholder="Suggested ${esc(CFG.creative)}"></label><p class="hint">A standing pool of money that stays available into next year. Participants can access it for community workshops and ideas, such as a dance night, a gathering or a workshop series.</p></div>
+        <div><label class="f" for="j-bk">DC Give-Back Fund ($)<input id="j-bk" name="back" type="number" min="0" step="1" value="${esc(v.back??"")}" placeholder="Suggested ${esc(CFG.back)}"></label><p class="hint">Combined into one gift to a single DC-based organization, chosen together at the opening ceremony.</p></div>
       </div>
       <p>Your total: <b id="total">$${total}</b></p>
-      <div class="small" style="font-weight:600">Optional: suggest where the money should go</div>
+      <div class="small" style="font-weight:600">Where would you like the DC Give-Back Fund to go? (optional)</div>
+      <p class="hint">Name a DC-based organization you would suggest. Suggestions will be shared at the opening ceremony, where the group chooses one together.</p>
       <div class="two">
-        <label class="f" for="nm-f">Which fund<select id="nm-f" name="nom_fund"><option value="DC Give-Back Fund" ${v.nom_fund==="DC Give-Back Fund"?"selected":""}>DC Give-Back Fund: an organization</option><option value="Community Creative Fund" ${v.nom_fund==="Community Creative Fund"?"selected":""}>Community Creative Fund: an activity</option></select></label>
-        <label class="f" for="nm-t">Name<input id="nm-t" name="nom_title" type="text" value="${esc(v.nom_title||"")}"></label>
-      </div>
-      <label class="f" for="nm-w">Why this one?<input id="nm-w" name="nom_why" type="text" value="${esc(v.nom_why||"")}"></label>
-      <div class="two">
+        <label class="f" for="nm-t">Organization name<input id="nm-t" name="nom_title" type="text" value="${esc(v.nom_title||"")}"></label>
         <label class="f" for="nm-l">Website (optional)<input id="nm-l" name="nom_link" type="text" value="${esc(v.nom_link||"")}"></label>
-        <label class="f" for="nm-a">Amount requested, creative fund only ($)<input id="nm-a" name="nom_amount" type="number" min="0" value="${esc(v.nom_amount||"")}"></label>
       </div>
+      <label class="f" for="nm-w">Why this organization?<input id="nm-w" name="nom_why" type="text" value="${esc(v.nom_why||"")}"></label>
     </fieldset>
     <fieldset><legend>Safety</legend>
       <label class="opt" style="justify-self:start;border-radius:10px"><input type="checkbox" name="firstaid" ${v.firstaid?"checked":""}>I'm first aid certified and willing to help if someone gets injured</label>
@@ -792,9 +796,8 @@ function viewJoin(){
       <p class="hint">Only the organizers see this.</p>
     </fieldset>
     <fieldset><legend>Last things</legend>
-      <label class="f" for="j-why">Why do you want to participate in this weekend?<textarea id="j-why" name="why">${esc(v.why||"")}</textarea></label>
-      <label class="f" for="j-res">What resonates for you?<textarea id="j-res" name="resonates">${esc(v.resonates||"")}</textarea></label>
-      <label class="f" for="j-notes">Anything else we should know<textarea id="j-notes" name="notes">${esc(v.notes||"")}</textarea></label>
+      <label class="f" for="j-why">Why do you want to participate in this weekend? What resonates for you?<textarea id="j-why" name="why" required>${esc(v.why||"")}</textarea></label>
+      <label class="f" for="j-notes">Is there anything else you want to share? (optional)<textarea id="j-notes"name="notes">${esc(v.notes||"")}</textarea></label>
       <label class="opt" style="justify-self:start;border-radius:10px"><input type="checkbox" name="norms" ${v.norms?"checked":""}>I have read the community norms on the <a href="#about">About page</a> and agree to them</label>
     </fieldset>
     <div class="venmo" role="note"><b>IMPORTANT: Please Venmo Shannon at <a href="https://venmo.com/u/Shannon-Johnson-463" target="_blank" rel="noopener">@Shannon-Johnson-463</a> to reserve your spot.</b><span>Base fee $${esc(CFG.base)}, plus any gifts you chose above.</span></div>
@@ -826,7 +829,8 @@ function validateJoin(d){
   if(!d.norms)bad.push("Please confirm you have read the community norms.");
   if((d.ride_to!=="none"||d.ride_from!=="none")&&(!d.ride_area.trim()||!d.ride_contact.trim()))bad.push("For rides, add where you are and how to reach you.");
   if(!(d.cook||[]).length&&!(d.clean||[]).length&&!(d.watch||[]).length&&!(d.night_roles||[]).length&&!(d.media_roles||[]).length&&!d.lead_ws)bad.push("Please choose at least one slot: a meal crew, leading a workshop, a basecamp job, or a party or bonfire role.");
-  if(d.lead_ws){if(!d.ws_title.trim())bad.push("Add a title for your workshop.");if(!d.ws_blurb.trim())bad.push("Say what people will do in your workshop.");if(!d.ws_origin.trim())bad.push("Add where your practice comes from, as our norms ask.")}
+  if(d.lead_ws){if(!d.ws_title.trim())bad.push("Add a title for your workshop.");}
+  if(!(d.why||"").trim())bad.push("Tell us why you want to join and what resonates for you.");
   return bad;
 }
 async function submitJoin(){
@@ -840,10 +844,10 @@ async function submitJoin(){
     arrive:ARRIVE[d.arrive],leave:LEAVE[d.leave],diets:(d.diets||[]).join(", "),allergies:d.allergies.trim(),dietNote:d.dietNote.trim(),
     ride_to:L(d.ride_to),ride_from:L(d.ride_from),ride_area:d.ride_area.trim(),ride_seats:d.ride_seats,ride_contact:d.ride_contact.trim(),ride_note:d.ride_note.trim(),ride_flex:yn(d.ride_flex),
     sleep:d.sleep==="camp"?"camp":"cabin",mattress:yn(d.mattress&&d.sleep!=="camp"),firstaid:yn(d.firstaid),firstaid_note:d.firstaid_note.trim(),bring:GEAR.map((g,i)=>[g,(d["gear_"+i]||"").replace(/\|/g,"/").trim()]).filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join(" | "),interests:[...(d.interests||[]),(d.interests_other||"").replace(/,/g,";").trim()].filter(Boolean).join(", "),night_roles:d.night_roles||[],night_when:"Saturday night",media_roles:d.media_roles||[],need_gear:d.need_gear||[],media_note:(d.media_note||"").trim(),
-    creative:Math.max(0,+d.creative||0),back:Math.max(0,+d.back||0),why:(d.why||"").trim(),resonates:(d.resonates||"").trim(),notes:d.notes.trim(),norms:yn(d.norms),
-    cook:d.cook||[],clean:d.clean||[],watch:d.watch||[],lead_ws:!!d.lead_ws,nom_fund:d.nom_fund,nom_title:(d.nom_title||"").trim(),nom_why:(d.nom_why||"").trim(),nom_link:(d.nom_link||"").trim(),nom_amount:d.nom_amount||""};
+    creative:Math.max(0,+d.creative||0),back:Math.max(0,+d.back||0),why:(d.why||"").trim(),offer_gear:d.offer_gear||[],notes:d.notes.trim(),norms:yn(d.norms),
+    cook:d.cook||[],clean:d.clean||[],watch:d.watch||[],lead_ws:!!d.lead_ws,nom_fund:"DC Give-Back Fund",nom_title:(d.nom_title||"").trim(),nom_why:(d.nom_why||"").trim(),nom_link:(d.nom_link||"").trim(),nom_amount:""};
   if(d.lead_ws)Object.assign(payload,{ws_title:d.ws_title.trim(),ws_kind:d.ws_kind,ws_slot:SLOTNAME[d.ws_slot]||"Flexible",
-    ws_works:(d.ws_works||[]).map(i=>SLOTNAME[i]).filter(Boolean).join(", "),ws_blurb:d.ws_blurb.trim(),ws_origin:d.ws_origin.trim(),ws_bring:d.ws_bring.trim(),ws_cap:d.ws_cap,ws_touch:yn(d.ws_touch),ws_seek:yn(d.ws_seek)});
+    ws_works:(d.ws_works||[]).map(i=>SLOTNAME[i]).filter(Boolean).join(", "),ws_bring:d.ws_bring.trim(),ws_cap:d.ws_cap,ws_touch:yn(d.ws_touch),ws_emotional:yn(d.ws_emotional),ws_seek:yn(d.ws_seek)});
   const r=await post(payload);
   S.sending=false;
   if(r&&r.ok&&(r.status==="cabin_full"||r.status==="camp_full")){
@@ -869,11 +873,11 @@ async function copyJoin(){
     "Food: "+[...(d.diets||[]),d.allergies,d.dietNote].filter(Boolean).join("; "),
     "Ride to camp: "+d.ride_to+"; home: "+d.ride_from+(d.ride_flex?" (flexible)":"")+(d.ride_area?"; area: "+d.ride_area:"")+(d.ride_seats?"; seats: "+d.ride_seats:"")+(d.ride_contact?"; contact: "+d.ride_contact:"")+(d.ride_note?"; "+d.ride_note:""),
     "Sleeping: "+(d.sleep==="camp"?"camping":"cabin"),"Mattress: "+(d.mattress?"yes":"no"),"First aid certified and willing to help: "+(d.firstaid?"yes"+(d.firstaid_note?" ("+d.firstaid_note+")":""):"no"),"Can bring: "+GEAR.map((g,i)=>d["gear_"+i]?g+": "+d["gear_"+i]:"").filter(Boolean).join("; "),"Interests: "+[...(d.interests||[]),d.interests_other].filter(Boolean).join(", "),"Saturday night party/bonfire: "+((d.night_roles||[]).length?(d.night_roles||[]).join(", "):"none"),
-    "Fund idea: "+[d.nom_fund,d.nom_title,d.nom_why].filter(Boolean).join(" / "),"Gifts: Creative Fund $"+(+d.creative||0)+", Give-Back Fund $"+(+d.back||0),"Why I want to participate: "+(d.why||""),"What resonates for me: "+(d.resonates||""),"Notes: "+d.notes,"",
+    "DC organization idea for the Give-Back Fund: "+[d.nom_title,d.nom_why].filter(Boolean).join(" / "),"Gifts: Creative Fund $"+(+d.creative||0)+", Give-Back Fund $"+(+d.back||0),"Why I want to participate and what resonates for me: "+(d.why||""),"Can lend: "+(d.offer_gear||[]).join(", "),"Notes: "+d.notes,"",
     "Meals to cook: "+(d.cook||[]).map(i=>MEALS.find(m=>m[0]===i)[1]).join(", "),
     "Clean-up: "+(d.clean||[]).map(i=>MEALS.find(m=>m[0]===i)[1]).join(", "),
     "Timekeeper: "+(d.watch||[]).map(i=>WATCH.find(w=>w[0]===i)[1]).join(", "),
-    d.lead_ws?"Workshop: "+d.ws_title+" ("+(SLOTNAME[d.ws_slot]||"flexible")+"). "+d.ws_blurb+" Comes from: "+d.ws_origin:"Workshop: none"];
+    d.lead_ws?"Workshop: "+d.ws_title+" ("+(SLOTNAME[d.ws_slot]||"flexible")+")"+(d.ws_touch?"; involves touch":"")+(d.ws_emotional?"; involves emotionally sensitive topics":""):"Workshop: none"];
   const text=L.join("\n"),out=$("#copy-out");
   try{await navigator.clipboard.writeText(text);toast("Copied. Paste it into an email to the organizer.")}catch(e){}
   out.innerHTML=`<label class="f" for="copy-text">Your answers<textarea id="copy-text" readonly style="min-height:200px"></textarea></label>${LIVECONTACT()?`<p><a class="btn small" href="${esc(mailto("Rest, Play & Connect sign-up",text))}">Open in my email</a></p>`:""}`;

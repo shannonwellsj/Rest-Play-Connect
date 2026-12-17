@@ -293,6 +293,9 @@ header.top.solid nav a.cta{background:#213D33;color:#fff;border-color:#213D33}
 .reel.tall{border-radius:24px;max-width:300px;justify-self:center;margin-inline:auto}
 .reel video{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:16/9;background:#16261f}
 .reel.tall video{aspect-ratio:9/16}
+.capbar{height:12px;border-radius:99px;background:rgba(33,61,51,.14);overflow:hidden;margin-top:12px}
+.capbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#E3A34F,#C8643F)}
+.capfull{color:#7a2d14}
 /* norms on two rows */
 .grid:has(>.norm){grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:clamp(12px,1.2vw,22px)}
 @media (min-width:1000px){.grid:has(>.norm){grid-template-columns:repeat(4,1fr)}}
@@ -342,7 +345,7 @@ const ENDPOINT="https://script.google.com/macros/s/AKfycbwHFaAqTCCSiDXQzv2F5Fjue
 const CONTACT="shannonwellsj@gmail.com";      /* shown on the page for questions */
 /* ============================================= */
 const LIVEOK=/^https:\/\/script\.google\.com\//.test(ENDPOINT);
-const CFG={start:"2027-05-14",end:"2027-05-16",venue:"",contact:CONTACT,deadline:"2027-03-01",details:"2027-03-15",base:125,creative:10,back:10,payInfo:"Venmo @Shannon-Johnson-463",mattresses:12,maxPerSlot:2};
+const CFG={start:"2027-05-14",end:"2027-05-16",venue:"",contact:CONTACT,deadline:"2027-03-01",details:"2027-03-15",base:125,maxPeople:60,creative:10,back:10,payInfo:"Venmo @Shannon-Johnson-463",mattresses:12,maxPerSlot:2};
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const IMG={
@@ -488,7 +491,17 @@ function banner(){
   if(!S.live)return `<div class="msg">Checking which spots are still open…</div>`;
   return "";
 }
-function deadlineBand(){return `<div class="band am" style="padding:14px 18px"><p><b>Sign up, pay and choose your slot by ${esc(fmtLong(CFG.deadline)||"the deadline")}.</b> We use that head count to reserve cabins and tell the meal crews how many people they are feeding. More details on cook crews and workshop planning go out by ${esc(fmtLong(CFG.details)||"mid-month")}.</p><p><b>Space is limited to 60 participants.</b> Slots are first come, first served, so sign up soon to hold your place.</p></div>`}
+/* Cabin cap: the spreadsheet counts people and sends back {cap,cabin,camp,campCap}. Camping is the overflow when cabins are full. */
+const CAPI=()=>{const c=LV()&&LV().capacity;if(!c)return null;const cap=+c.cap||+CFG.maxPeople||60,cabin=+c.cabin||0,camp=+c.camp||0,cc=(c.campCap===null||c.campCap===undefined||c.campCap==="")?null:+c.campCap;
+  return {cap,cabin,camp,campCap:cc,left:Math.max(0,cap-cabin),cabinFull:cabin>=cap,campFull:cc!==null&&camp>=cc}};
+function capLine(){
+  const k=CAPI(),cap=+CFG.maxPeople||60;
+  if(!k)return `<p><b>Space is limited to ${cap} participants.</b> Cabin spots are first come, first served, so sign up soon to hold your place. Once the cabins are full, you can still join by camping.</p>`;
+  const bar=`<div class="capbar" role="img" aria-label="${k.cabin} of ${k.cap} cabin spots taken"><i style="width:${Math.min(100,Math.round(100*k.cabin/k.cap))}%"></i></div>`;
+  if(k.cabinFull)return `<p class="capfull"><b>All ${k.cap} cabin spots are taken.</b> ${k.campFull?`Camping is full too. Write to ${contactTxt()} to join the waitlist.`:`You can still join us by camping: bring a tent and sleeping gear, choose “Camping” on the <a href="#join">sign-up form</a>, and you are part of everything.`}</p>${bar}`;
+  return `<p><b>Space is limited to ${k.cap} participants.</b> ${k.left} of ${k.cap} cabin spots are still open, first come, first served. Once the cabins are full, you can still join by camping.</p>${bar}`;
+}
+function deadlineBand(){return `<div class="band am" style="padding:14px 18px"><p><b>Sign up, pay and choose your slot by ${esc(fmtLong(CFG.deadline)||"the deadline")}.</b> We use that head count to reserve cabins and tell the meal crews how many people they are feeding. More details on cook crews and workshop planning go out by ${esc(fmtLong(CFG.details)||"mid-month")}.</p>${capLine()}</div>`}
 function needCards(){
   const n=needs();
   return `<div class="needs">${AREAS.map(a=>{const x=n[a.id],pct=x.total?Math.round(100*(x.total-x.open)/x.total):0;
@@ -600,11 +613,11 @@ function viewPlanning(){
     <div class="gallery">${["firecircle","canopy","stream"].map(k=>pic(k)).join("")}</div></section>
   <section class="split">
     <div class="band lk"><h2>What to bring</h2>
-      <ul class="plainlist"><li>A sleeping mattress, unless you borrow one from the camp when you sign up</li><li>Bedding</li><li>Basic toiletries</li><li>A headlamp or flashlight</li><li>Clothes for chilly nights and hot days</li></ul>
+      <ul class="plainlist"><li>A sleeping mattress, unless you borrow one from the camp when you sign up</li><li>Bedding</li><li>If you are camping: a tent</li><li>Basic toiletries</li><li>A headlamp or flashlight</li><li>Clothes for chilly nights and hot days</li></ul>
       <p class="small">A more detailed list will be shared closer to the date.</p></div>
     <div class="band am"><h2>Need to borrow something?</h2>
       <p>On the <a href="#join">sign-up form</a> you can ask the community to lend you bedding, a sleeping pad or mattress, or a headlamp or flashlight. You can also borrow one of the camp's mattresses while they last, first come, first served.</p>
-      <p>Space is limited to 60 participants, so sign up early.</p></div>
+      <p>Space is limited to 60 participants in the cabins, so sign up early. Once the cabins are full, you can still join by camping: bring a tent and sleeping gear, and choose “Camping” on the sign-up form.</p></div>
   </section>`;
 }
 /* Add listings here:{name:"", what:"", url:"https://..."} (url optional) */
@@ -691,7 +704,10 @@ function viewJoin(){
       </div>
     </fieldset>
     <fieldset><legend>Sleeping and shared gear</legend>
-      <label class="opt" style="justify-self:start"><input type="checkbox" name="mattress" ${v.mattress?"checked":""}>I'd like to borrow a mattress</label>
+      <div class="small" style="font-weight:600">Where will you sleep?</div>
+      <div class="opts">${[["cabin","Cabin bunk"],["camp","Camping (bring a tent)"]].map(([a,b])=>{const k=CAPI(),sel=v.sleep||(k&&k.cabinFull?"camp":"cabin"),dis=(a==="cabin"&&k&&k.cabinFull)||(a==="camp"&&k&&k.campFull);return `<label class="opt"><input type="radio" name="sleep" value="${a}" ${sel===a&&!dis?"checked":""} ${dis?"disabled":""}>${b}${dis?" · full":""}</label>`}).join("")}</div>
+      <p class="hint">${CAPI()?(CAPI().cabinFull?`The ${CAPI().cap} cabin spots are full, so new sign-ups are camping. `:`${CAPI().left} of ${CAPI().cap} cabin spots are open. `):""}Campers bring a tent and sleeping gear, and can still ask to borrow bedding or a sleeping pad below. Campers join every meal, workshop and fire circle like everyone else. We will share where to set up tents with the more detailed packing list.</p>
+      <label class="opt" style="justify-self:start"><input type="checkbox" name="mattress" ${v.mattress?"checked":""}>I'd like to borrow a mattress (cabins)</label>
       <p class="hint">${cap} mattresses are available, first come, first served${LV()?`. ${Math.min(mrq,cap)} of ${cap} are reserved${mrq>=cap?", so you would join the waitlist":""}`:""}. Bring your own bedding unless you request some below.</p>
       <div class="small" style="font-weight:600">Things I'd like to borrow from the community</div>
       <p class="hint">Tick anything you would like someone to lend you for the weekend. The organizers will match requests with offers.</p>
@@ -793,7 +809,7 @@ function doneView(){
    ${d.status==="duplicate"?`<div class="msg">We already have a sign-up for ${esc(d.email)}. Your new answers were saved for the organizer to merge, so nothing is lost. Write to ${contactTxt()} if you want something changed quickly.</div>`:`<div class="msg ok">Thank you, ${esc(d.name)}. Your answers are in the organizer's sheet${d.unconfirmed?" (we could not read the confirmation, so please watch for an email from us in a day or two)":""}.</div>`}
    ${d.full&&d.full.length?`<div class="msg err">These filled up while you were signing up, so they were not saved: ${d.full.map(esc).join(", ")}. Write to ${contactTxt()} to choose something else.</div>`:""}
    <div class="card"><h2>Your plan</h2>
-    <p>${esc(ARRIVE[d.arrive]||"")} to ${esc(LEAVE[d.leave]||"")}.</p>
+    <p>${esc(ARRIVE[d.arrive]||"")} to ${esc(LEAVE[d.leave]||"")}. Sleeping: ${d.sleep==="camp"?"camping (bring a tent)":"cabin"}.</p>
     ${claimed.length?`<ul>${claimed.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`:`<p class="muted">You didn't choose a role yet.</p>`}
     <div class="tablewrap"><table><tbody><tr><td>Base fee</td><td>$${+CFG.base||0}</td></tr><tr><td>Community Creative Fund (optional)</td><td>$${+d.creative||0}</td></tr><tr><td>DC Give-Back Fund (optional)</td><td>$${+d.back||0}</td></tr><tr><td><b>Your total</b></td><td><b>$${t}</b></td></tr></tbody></table></div>
     <div class="venmo"><b>IMPORTANT: Please Venmo Shannon at <a href="https://venmo.com/u/Shannon-Johnson-463" target="_blank" rel="noopener">@Shannon-Johnson-463</a> to reserve your spot.</b><span>Amount: $${t}. Please pay by ${esc(fmtLong(CFG.deadline))}.</span></div>
@@ -821,13 +837,18 @@ async function submitJoin(){
   const payload={type:"signup",id:S.subId||(S.subId=uid()),name:d.name.trim(),email:d.email.trim(),phone:d.phone.trim(),
     arrive:ARRIVE[d.arrive],leave:LEAVE[d.leave],diets:(d.diets||[]).join(", "),allergies:d.allergies.trim(),dietNote:d.dietNote.trim(),
     ride_to:L(d.ride_to),ride_from:L(d.ride_from),ride_area:d.ride_area.trim(),ride_seats:d.ride_seats,ride_contact:d.ride_contact.trim(),ride_note:d.ride_note.trim(),ride_flex:yn(d.ride_flex),
-    mattress:yn(d.mattress),firstaid:yn(d.firstaid),firstaid_note:d.firstaid_note.trim(),bring:GEAR.map((g,i)=>[g,(d["gear_"+i]||"").replace(/\|/g,"/").trim()]).filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join(" | "),interests:[...(d.interests||[]),(d.interests_other||"").replace(/,/g,";").trim()].filter(Boolean).join(", "),night_roles:d.night_roles||[],night_when:"Saturday night",media_roles:d.media_roles||[],need_gear:d.need_gear||[],media_note:(d.media_note||"").trim(),
+    sleep:d.sleep==="camp"?"camp":"cabin",mattress:yn(d.mattress&&d.sleep!=="camp"),firstaid:yn(d.firstaid),firstaid_note:d.firstaid_note.trim(),bring:GEAR.map((g,i)=>[g,(d["gear_"+i]||"").replace(/\|/g,"/").trim()]).filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join(" | "),interests:[...(d.interests||[]),(d.interests_other||"").replace(/,/g,";").trim()].filter(Boolean).join(", "),night_roles:d.night_roles||[],night_when:"Saturday night",media_roles:d.media_roles||[],need_gear:d.need_gear||[],media_note:(d.media_note||"").trim(),
     creative:Math.max(0,+d.creative||0),back:Math.max(0,+d.back||0),notes:d.notes.trim(),norms:yn(d.norms),
     cook:d.cook||[],clean:d.clean||[],watch:d.watch||[],lead_ws:!!d.lead_ws,nom_fund:d.nom_fund,nom_title:(d.nom_title||"").trim(),nom_why:(d.nom_why||"").trim(),nom_link:(d.nom_link||"").trim(),nom_amount:d.nom_amount||""};
   if(d.lead_ws)Object.assign(payload,{ws_title:d.ws_title.trim(),ws_kind:d.ws_kind,ws_slot:SLOTNAME[d.ws_slot]||"Flexible",
     ws_works:(d.ws_works||[]).map(i=>SLOTNAME[i]).filter(Boolean).join(", "),ws_blurb:d.ws_blurb.trim(),ws_origin:d.ws_origin.trim(),ws_bring:d.ws_bring.trim(),ws_cap:d.ws_cap,ws_touch:yn(d.ws_touch),ws_seek:yn(d.ws_seek)});
   const r=await post(payload);
   S.sending=false;
+  if(r&&r.ok&&(r.status==="cabin_full"||r.status==="camp_full")){
+    /* The last spot went while they were filling in the form. Nothing was saved. New id so the retry is not treated as a repeat. */
+    S.subId=null;S.drafts.join={...d,sleep:r.status==="cabin_full"?"camp":"cabin"};await load();render();
+    $("#join-msg").innerHTML=`<div class="msg err">${r.status==="cabin_full"?"The last cabin spot was just taken, and nothing was saved. Your answers are still here, and we switched you to camping. Check the sleeping choice and send again.":"Camping just filled up, and nothing was saved. Write to "+contactTxt()+" to join the waitlist."}</div>`;
+    $("#join-msg").scrollIntoView({block:"center"});return}
   if(r&&r.ok){S.done={...d,...payload,arrive:d.arrive,leave:d.leave,status:r.status,full:r.full,unconfirmed:r.unconfirmed};S.drafts.join=null;S.subId=null;scrollTo(0,0);render();load()}
   else{render();$("#join-msg").innerHTML=`<div class="msg err">That did not go through${r&&r.error&&r.error!=="network"?" ("+esc(r.error)+")":""}. Check your connection and try again, or use “Copy my answers to send by email instead”.</div>`}
 }
@@ -845,7 +866,7 @@ async function copyJoin(){
     "Arriving: "+(ARRIVE[d.arrive]||"")+"; leaving: "+(LEAVE[d.leave]||""),
     "Food: "+[...(d.diets||[]),d.allergies,d.dietNote].filter(Boolean).join("; "),
     "Ride to camp: "+d.ride_to+"; home: "+d.ride_from+(d.ride_flex?" (flexible)":"")+(d.ride_area?"; area: "+d.ride_area:"")+(d.ride_seats?"; seats: "+d.ride_seats:"")+(d.ride_contact?"; contact: "+d.ride_contact:"")+(d.ride_note?"; "+d.ride_note:""),
-    "Mattress: "+(d.mattress?"yes":"no"),"First aid certified and willing to help: "+(d.firstaid?"yes"+(d.firstaid_note?" ("+d.firstaid_note+")":""):"no"),"Can bring: "+GEAR.map((g,i)=>d["gear_"+i]?g+": "+d["gear_"+i]:"").filter(Boolean).join("; "),"Interests: "+[...(d.interests||[]),d.interests_other].filter(Boolean).join(", "),"Saturday night party/bonfire: "+((d.night_roles||[]).length?(d.night_roles||[]).join(", "):"none"),
+    "Sleeping: "+(d.sleep==="camp"?"camping":"cabin"),"Mattress: "+(d.mattress?"yes":"no"),"First aid certified and willing to help: "+(d.firstaid?"yes"+(d.firstaid_note?" ("+d.firstaid_note+")":""):"no"),"Can bring: "+GEAR.map((g,i)=>d["gear_"+i]?g+": "+d["gear_"+i]:"").filter(Boolean).join("; "),"Interests: "+[...(d.interests||[]),d.interests_other].filter(Boolean).join(", "),"Saturday night party/bonfire: "+((d.night_roles||[]).length?(d.night_roles||[]).join(", "):"none"),
     "Fund idea: "+[d.nom_fund,d.nom_title,d.nom_why].filter(Boolean).join(" / "),"Gifts: Creative Fund $"+(+d.creative||0)+", Give-Back Fund $"+(+d.back||0),"Notes: "+d.notes,"",
     "Meals to cook: "+(d.cook||[]).map(i=>MEALS.find(m=>m[0]===i)[1]).join(", "),
     "Clean-up: "+(d.clean||[]).map(i=>MEALS.find(m=>m[0]===i)[1]).join(", "),

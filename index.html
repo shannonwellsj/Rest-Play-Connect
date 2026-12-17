@@ -695,17 +695,14 @@ function viewJoin(){
       <label class="f" for="j-dn">Anything else the cooks should know<input id="j-dn" name="dietNote" type="text" value="${esc(v.dietNote||"")}"></label>
     </fieldset>
     <fieldset id="ride"><legend>Getting there</legend>
-      <p class="hint"><b>The organizers will not match people for rides.</b> After everyone signs up, we will share a spreadsheet so you can arrange rides with each other. Your name, area and the contact details you enter here will be in that shared sheet, so only add what you are comfortable sharing with the group.</p>
+      <p class="hint"><b>The organizers will not match people for rides.</b> After everyone signs up, we will share a spreadsheet so you can arrange rides with each other. Your name, area, and the email and phone number you entered above will be in that shared sheet, so only add what you are comfortable sharing with the group.</p>
       ${ride("ride_to","To camp (at your arrival time above)")}${ride("ride_from","Home from camp (at your leaving time above)")}
       <label class="opt" style="justify-self:start"><input type="checkbox" name="ride_flex" ${v.ride_flex?"checked":""}>I'm flexible on timing and can match a driver or rider's schedule</label>
       <div class="two">
         <label class="f" for="j-area">Where you live or can meet<input id="j-area" name="ride_area" type="text" value="${esc(v.ride_area||"")}" placeholder="Neighborhood or metro stop"></label>
         <label class="f" for="j-seats">Seats you can offer<input id="j-seats" name="ride_seats" type="number" min="0" max="8" value="${esc(v.ride_seats||"")}"></label>
       </div>
-      <div class="two">
-        <label class="f" for="j-rc">How riders and drivers can reach you<input id="j-rc" name="ride_contact" type="text" value="${esc(v.ride_contact||"")}" placeholder="Phone or email"></label>
-        <label class="f" for="j-rn">Timing and other notes<input id="j-rn" name="ride_note" type="text" value="${esc(v.ride_note||"")}" placeholder="Leaving around noon, room for gear"></label>
-      </div>
+      <label class="f" for="j-rn">Timing and other notes<input id="j-rn" name="ride_note" type="text" value="${esc(v.ride_note||"")}" placeholder="Leaving around noon, room for gear"></label>
     </fieldset>
     <fieldset><legend>Sleeping and shared gear</legend>
       <div class="small" style="font-weight:600">Where will you sleep?</div>
@@ -827,7 +824,7 @@ function validateJoin(d){
   if(!d.name.trim())bad.push("Add your name.");
   if(!d.email.trim()||!/^\S+@\S+\.\S+$/.test(d.email.trim()))bad.push("Add a valid email so we can send your confirmation.");
   if(!d.norms)bad.push("Please confirm you have read the community norms.");
-  if((d.ride_to!=="none"||d.ride_from!=="none")&&(!d.ride_area.trim()||!d.ride_contact.trim()))bad.push("For rides, add where you are and how to reach you.");
+  if((d.ride_to!=="none"||d.ride_from!=="none")&&!d.ride_area.trim())bad.push("For rides, add where you live or can meet.");
   if(!(d.cook||[]).length&&!(d.clean||[]).length&&!(d.watch||[]).length&&!(d.night_roles||[]).length&&!(d.media_roles||[]).length&&!d.lead_ws)bad.push("Please choose at least one slot: a meal crew, leading a workshop, a basecamp job, or a party or bonfire role.");
   if(d.lead_ws){if(!d.ws_title.trim())bad.push("Add a title for your workshop.");}
   if(!(d.why||"").trim())bad.push("Tell us why you want to join and what resonates for you.");
@@ -842,7 +839,7 @@ async function submitJoin(){
   const yn=b=>b?"Yes":"No";
   const payload={type:"signup",id:S.subId||(S.subId=uid()),name:d.name.trim(),email:d.email.trim(),phone:d.phone.trim(),
     arrive:ARRIVE[d.arrive],leave:LEAVE[d.leave],diets:(d.diets||[]).join(", "),allergies:d.allergies.trim(),dietNote:d.dietNote.trim(),
-    ride_to:L(d.ride_to),ride_from:L(d.ride_from),ride_area:d.ride_area.trim(),ride_seats:d.ride_seats,ride_contact:d.ride_contact.trim(),ride_note:d.ride_note.trim(),ride_flex:yn(d.ride_flex),
+    ride_to:L(d.ride_to),ride_from:L(d.ride_from),ride_area:d.ride_area.trim(),ride_seats:d.ride_seats,ride_contact:[d.email.trim(),d.phone.trim()].filter(Boolean).join(" / "),ride_note:d.ride_note.trim(),ride_flex:yn(d.ride_flex),
     sleep:d.sleep==="camp"?"camp":"cabin",mattress:yn(d.mattress&&d.sleep!=="camp"),firstaid:yn(d.firstaid),firstaid_note:d.firstaid_note.trim(),bring:GEAR.map((g,i)=>[g,(d["gear_"+i]||"").replace(/\|/g,"/").trim()]).filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join(" | "),interests:[...(d.interests||[]),(d.interests_other||"").replace(/,/g,";").trim()].filter(Boolean).join(", "),night_roles:d.night_roles||[],night_when:"Saturday night",media_roles:d.media_roles||[],need_gear:d.need_gear||[],media_note:(d.media_note||"").trim(),
     creative:Math.max(0,+d.creative||0),back:Math.max(0,+d.back||0),why:(d.why||"").trim(),offer_gear:d.offer_gear||[],notes:d.notes.trim(),norms:yn(d.norms),
     cook:d.cook||[],clean:d.clean||[],watch:d.watch||[],lead_ws:!!d.lead_ws,nom_fund:"DC Give-Back Fund",nom_title:(d.nom_title||"").trim(),nom_why:(d.nom_why||"").trim(),nom_link:(d.nom_link||"").trim(),nom_amount:""};

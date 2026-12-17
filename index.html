@@ -792,6 +792,8 @@ function viewJoin(){
       <p class="hint">Only the organizers see this.</p>
     </fieldset>
     <fieldset><legend>Last things</legend>
+      <label class="f" for="j-why">Why do you want to participate in this weekend?<textarea id="j-why" name="why">${esc(v.why||"")}</textarea></label>
+      <label class="f" for="j-res">What resonates for you?<textarea id="j-res" name="resonates">${esc(v.resonates||"")}</textarea></label>
       <label class="f" for="j-notes">Anything else we should know<textarea id="j-notes" name="notes">${esc(v.notes||"")}</textarea></label>
       <label class="opt" style="justify-self:start;border-radius:10px"><input type="checkbox" name="norms" ${v.norms?"checked":""}>I have read the community norms on the <a href="#about">About page</a> and agree to them</label>
     </fieldset>
@@ -838,7 +840,7 @@ async function submitJoin(){
     arrive:ARRIVE[d.arrive],leave:LEAVE[d.leave],diets:(d.diets||[]).join(", "),allergies:d.allergies.trim(),dietNote:d.dietNote.trim(),
     ride_to:L(d.ride_to),ride_from:L(d.ride_from),ride_area:d.ride_area.trim(),ride_seats:d.ride_seats,ride_contact:d.ride_contact.trim(),ride_note:d.ride_note.trim(),ride_flex:yn(d.ride_flex),
     sleep:d.sleep==="camp"?"camp":"cabin",mattress:yn(d.mattress&&d.sleep!=="camp"),firstaid:yn(d.firstaid),firstaid_note:d.firstaid_note.trim(),bring:GEAR.map((g,i)=>[g,(d["gear_"+i]||"").replace(/\|/g,"/").trim()]).filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join(" | "),interests:[...(d.interests||[]),(d.interests_other||"").replace(/,/g,";").trim()].filter(Boolean).join(", "),night_roles:d.night_roles||[],night_when:"Saturday night",media_roles:d.media_roles||[],need_gear:d.need_gear||[],media_note:(d.media_note||"").trim(),
-    creative:Math.max(0,+d.creative||0),back:Math.max(0,+d.back||0),notes:d.notes.trim(),norms:yn(d.norms),
+    creative:Math.max(0,+d.creative||0),back:Math.max(0,+d.back||0),why:(d.why||"").trim(),resonates:(d.resonates||"").trim(),notes:d.notes.trim(),norms:yn(d.norms),
     cook:d.cook||[],clean:d.clean||[],watch:d.watch||[],lead_ws:!!d.lead_ws,nom_fund:d.nom_fund,nom_title:(d.nom_title||"").trim(),nom_why:(d.nom_why||"").trim(),nom_link:(d.nom_link||"").trim(),nom_amount:d.nom_amount||""};
   if(d.lead_ws)Object.assign(payload,{ws_title:d.ws_title.trim(),ws_kind:d.ws_kind,ws_slot:SLOTNAME[d.ws_slot]||"Flexible",
     ws_works:(d.ws_works||[]).map(i=>SLOTNAME[i]).filter(Boolean).join(", "),ws_blurb:d.ws_blurb.trim(),ws_origin:d.ws_origin.trim(),ws_bring:d.ws_bring.trim(),ws_cap:d.ws_cap,ws_touch:yn(d.ws_touch),ws_seek:yn(d.ws_seek)});
@@ -867,7 +869,7 @@ async function copyJoin(){
     "Food: "+[...(d.diets||[]),d.allergies,d.dietNote].filter(Boolean).join("; "),
     "Ride to camp: "+d.ride_to+"; home: "+d.ride_from+(d.ride_flex?" (flexible)":"")+(d.ride_area?"; area: "+d.ride_area:"")+(d.ride_seats?"; seats: "+d.ride_seats:"")+(d.ride_contact?"; contact: "+d.ride_contact:"")+(d.ride_note?"; "+d.ride_note:""),
     "Sleeping: "+(d.sleep==="camp"?"camping":"cabin"),"Mattress: "+(d.mattress?"yes":"no"),"First aid certified and willing to help: "+(d.firstaid?"yes"+(d.firstaid_note?" ("+d.firstaid_note+")":""):"no"),"Can bring: "+GEAR.map((g,i)=>d["gear_"+i]?g+": "+d["gear_"+i]:"").filter(Boolean).join("; "),"Interests: "+[...(d.interests||[]),d.interests_other].filter(Boolean).join(", "),"Saturday night party/bonfire: "+((d.night_roles||[]).length?(d.night_roles||[]).join(", "):"none"),
-    "Fund idea: "+[d.nom_fund,d.nom_title,d.nom_why].filter(Boolean).join(" / "),"Gifts: Creative Fund $"+(+d.creative||0)+", Give-Back Fund $"+(+d.back||0),"Notes: "+d.notes,"",
+    "Fund idea: "+[d.nom_fund,d.nom_title,d.nom_why].filter(Boolean).join(" / "),"Gifts: Creative Fund $"+(+d.creative||0)+", Give-Back Fund $"+(+d.back||0),"Why I want to participate: "+(d.why||""),"What resonates for me: "+(d.resonates||""),"Notes: "+d.notes,"",
     "Meals to cook: "+(d.cook||[]).map(i=>MEALS.find(m=>m[0]===i)[1]).join(", "),
     "Clean-up: "+(d.clean||[]).map(i=>MEALS.find(m=>m[0]===i)[1]).join(", "),
     "Timekeeper: "+(d.watch||[]).map(i=>WATCH.find(w=>w[0]===i)[1]).join(", "),
